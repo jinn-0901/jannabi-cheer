@@ -38,3 +38,16 @@ body{background:#9fc5dd;color:#102b42}.shell{background:linear-gradient(180deg,r
  .songs button b{font-size:12px}
  .songs button i{font-size:9px}
 }
+
+/* Prevent accidental text selection and double-tap zoom */
+html,body,#root,.shell,.hero,.brand,.library,.songs,.songs button,.detail,.player,.guidehead,.cue{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+button,a,select{touch-action:manipulation}
+input,textarea,[contenteditable="true"]{
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
