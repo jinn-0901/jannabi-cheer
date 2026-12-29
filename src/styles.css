@@ -452,3 +452,29 @@ header .fanmade{
 .lyric-line.cheer-line.playing{
   background:transparent!important;
 }
+
+
+/* Give lyric text the full available row width and wrap only at natural word boundaries */
+.lyric-line{
+  width:100%;
+  min-width:0;
+  gap:8px;
+}
+.lyric-line .lyric-text{
+  display:block;
+  flex:1 1 0%;
+  width:100%;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-align:left;
+}
+.lyric-line .cheer-tag,
+.lyric-line .lyric-remove{
+  flex:0 0 auto;
+}
+@media(max-width:650px){
+  .lyric-line{gap:6px}
+  .lyric-line .lyric-text{min-width:0}
+}
