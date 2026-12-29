@@ -429,3 +429,18 @@ header .fanmade{
     font-size:10px!important;
   }
 }
+
+
+/* Final cheer-group distinction: no left rail, vivid warm text */
+.lyric-line.cheer-line,
+.lyric-line.cheer-line + .lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  border-left:0!important;
+}
+.lyric-line.cheer-line .lyric-text{
+  color:#a45d18!important;
+  font-weight:750!important;
+}
+.lyric-line.cheer-line.playing .lyric-text{
+  color:#a45d18!important;
+}
