@@ -78,3 +78,26 @@ header{position:relative}
  .hero-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.2}
  .hero-copy .hero-song{font-size:9px;margin-top:8px}
 }
+
+/* Ensure the fan-made notice remains visible in the header */
+header .fanmade{
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ flex:0 0 auto;
+ visibility:visible!important;
+ opacity:1!important;
+ position:relative;
+ z-index:5;
+ color:#244f72!important;
+ background:rgba(255,255,255,.78);
+ border:1px solid #6e9ab8;
+ font-size:9px;
+ line-height:1;
+ letter-spacing:.12em;
+ white-space:nowrap;
+ margin-left:auto;
+}
+@media(max-width:650px){
+ header .fanmade{display:inline-flex!important;font-size:8px;padding:5px 6px;margin-left:8px}
+}
