@@ -511,3 +511,71 @@ header .fanmade{
 .lyric-line .lyric-remove{
   flex:0 0 auto;
 }
+
+
+/* Admin inline lyric editing */
+.lyric-edit{
+  flex:0 0 auto;
+  padding:5px 9px;
+  border:1px solid rgba(92,126,149,.35);
+  border-radius:5px;
+  background:rgba(255,255,255,.42);
+  color:#45677f;
+  font:600 12px inherit;
+  cursor:pointer;
+}
+.lyric-inline-edit{
+  display:flex;
+  flex:1 1 100%;
+  min-width:0;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:9px 0;
+}
+.lyric-inline-edit .lyric-edit-text{
+  flex:1 1 100%;
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid #9bb8ca;
+  border-radius:6px;
+  background:rgba(255,255,255,.75);
+  color:#24445d;
+  font:500 16px/1.4 inherit;
+}
+.lyric-time-edit{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#58778e;
+  font-size:11px;
+}
+.lyric-time-edit input{
+  width:92px;
+  padding:7px 8px;
+  border:1px solid #a8c0d0;
+  border-radius:5px;
+  background:rgba(255,255,255,.8);
+  color:#24445d;
+}
+.lyric-inline-edit .cheer-toggle{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#58778e;
+  font-size:12px;
+}
+.lyric-save,.lyric-cancel{
+  padding:8px 13px;
+  border:1px solid #789bb3;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+}
+.lyric-save{background:#315f7e;color:#fff}
+.lyric-cancel{background:rgba(255,255,255,.65);color:#45677f}
+@media(max-width:650px){
+  .lyric-inline-edit{gap:8px}
+  .lyric-inline-edit .lyric-edit-text{font-size:16px}
+  .lyric-time-edit{flex:1 1 100%}
+}
