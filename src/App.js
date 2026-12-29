@@ -114,7 +114,7 @@ const KEY="jannabi-cheer-v1",load=()=>{try{return JSON.parse(localStorage.getIte
 const getId=v=>{try{let u=new URL(v);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(v.trim())?v.trim():""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 export default function App(){
- const [data,setData]=useState(load),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[label,setLabel]=useState(""),[practice,setPractice]=useState(false),[now,setNow]=useState(0);
+ const [data,setData]=useState(load),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[label,setLabel]=useState(""),[practice,setPractice]=useState(false),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
  const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",cues:[]},vid=getId(entry.video),cues=[...(entry.cues||[])].sort((a,b)=>a.at-b.at);
  const albums=["전체",...new Set(rows.map(x=>x.album))],list=useMemo(()=>rows.filter(x=>(filter==="전체"||x.album===filter)&&x.title.toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const update=patch=>setData(old=>({...old,[selected]:{...(old[selected]||{video:"",cues:[]}),...patch}}));
