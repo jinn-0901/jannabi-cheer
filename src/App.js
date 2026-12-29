@@ -102,7 +102,8 @@ const rows=[
 ["여름밤 차력쇼를 위한 TV광고 : 스웨트 앤 스타더스트 (skit)","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["미아의 추억과 유니버스","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["모든 소년 소녀들3 : 글로리","사운드 오브 뮤직 pt.2 : LIFE","2025"],
-["사운드 오브 뮤직","사운드 오브 뮤직 pt.2 : LIFE","2025"]
+["사운드 오브 뮤직","사운드 오브 뮤직 pt.2 : LIFE","2025"],
+["What’s up","라이브 커버","2017"]
 ].map((r,i)=>({id:String(i),title:r[0],album:r[1],year:r[2]})).filter(r=>!/(?:^|[ (])inst\.?\b|eng\s*ver\.?|acoustic(?:\s*ver)?\.?/i.test(r.title));
 const heroLines=[
  {text:"나는 읽기 쉬운 마음이야",song:"주저하는 연인들을 위해"},
@@ -129,7 +130,7 @@ function AdminPage(){
 function ArchiveApp({isAdmin=false,user=null}){
  const [data,setData]=useState({}),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[lyricText,setLyricText]=useState(""),[lyricCheer,setLyricCheer]=useState(false),[editingLyricId,setEditingLyricId]=useState(null),[editLyricText,setEditLyricText]=useState(""),[editLyricAt,setEditLyricAt]=useState(""),[editLyricCheer,setEditLyricCheer]=useState(false),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
  const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",lyrics:[]},vid=getId(entry.video),lyrics=(Array.isArray(entry.lyrics)?entry.lyrics:[]).slice().sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0));
- const availableRows=isAdmin?rows:rows.filter(x=>Boolean(getId(data[x.id]?.video))||(data[x.id]?.lyrics||[]).length>0),albums=["전체",...new Set(availableRows.map(x=>x.album))],list=useMemo(()=>availableRows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q,availableRows]);
+ const availableRows=isAdmin?rows:rows.filter(x=>x.title==="What’s up"||Boolean(getId(data[x.id]?.video))||(data[x.id]?.lyrics||[]).length>0),albums=["전체",...new Set(availableRows.map(x=>x.album))],list=useMemo(()=>availableRows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q,availableRows]);
  useEffect(()=>{if(!isAdmin&&list.length&&!list.some(x=>x.id===selected)){setSelected(list[0].id);setNow(0)}},[isAdmin,list,selected]);
  const update=async patch=>{
    if(!isAdmin)return;
