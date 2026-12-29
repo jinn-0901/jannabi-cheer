@@ -212,3 +212,33 @@ header .fanmade{
 .lyric-text{
   overflow-wrap:anywhere;
 }
+
+
+/* Keep cheer emphasis equally strong, whether the lyric is active or not */
+.lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  opacity:1!important;
+  background:linear-gradient(100deg,#173b59 0%,#285b83 100%)!important;
+  border-left:5px solid #ffe29a!important;
+  border-radius:6px;
+  box-shadow:0 6px 20px rgba(16,43,66,.24)!important;
+}
+.lyric-line.cheer-line .lyric-text,
+.lyric-line.cheer-line.playing .lyric-text{
+  color:#fff!important;
+  font-weight:800!important;
+  font-size:clamp(18px,2.25vw,23px);
+}
+.lyric-line.cheer-line .cheer-tag{
+  background:#ffe29a!important;
+  color:#173b59!important;
+  border:1px solid rgba(255,255,255,.75);
+  font-weight:800;
+}
+.lyric-line.cheer-line .lyric-remove{color:rgba(255,255,255,.9)!important}
+@media(max-width:650px){
+  .lyric-line.cheer-line,
+  .lyric-line.cheer-line.playing{padding:11px 10px;min-height:54px}
+  .lyric-line.cheer-line .lyric-text,
+  .lyric-line.cheer-line.playing .lyric-text{font-size:17px}
+}
