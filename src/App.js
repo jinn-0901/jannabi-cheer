@@ -101,6 +101,15 @@ const rows=[
 ["모든 소년 소녀들3 : 글로리","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["사운드 오브 뮤직","사운드 오브 뮤직 pt.2 : LIFE","2025"]
 ].map((r,i)=>({id:String(i),title:r[0],album:r[1],year:r[2]}));
+const heroLines=[
+"오래된 노래처럼, 오래 남을 순간.",
+"오늘 밤은 조금 더 천천히 흘러가길.",
+"우리의 계절은 아직 끝나지 않았으니까.",
+"별빛 아래 다시 만나는 노래들.",
+"잊고 있던 마음을 꺼내 듣는 시간.",
+"노래가 흐르면, 기억도 함께 춤을 춘다.",
+"청춘의 한 페이지를 함께 부르는 밤."
+];
 const KEY="jannabi-cheer-v1",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
 const getId=v=>{try{let u=new URL(v);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(v.trim())?v.trim():""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
@@ -110,6 +119,7 @@ export default function App(){
  const albums=["전체",...new Set(rows.map(x=>x.album))],list=useMemo(()=>rows.filter(x=>(filter==="전체"||x.album===filter)&&x.title.toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const update=patch=>setData(old=>({...old,[selected]:{...(old[selected]||{video:"",cues:[]}),...patch}}));
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(data))},[data]);
+ useEffect(()=>{const t=setInterval(()=>setHeroIndex(i=>(i+1)%heroLines.length),5200);return()=>clearInterval(t)},[]);
  useEffect(()=>{if(!vid||!host.current){if(player.current?.destroy)player.current.destroy();player.current=null;return}let dead=false;const mount=()=>{if(dead||!window.YT?.Player||!host.current)return;if(player.current?.destroy)player.current.destroy();player.current=new window.YT.Player(host.current,{videoId:vid,playerVars:{playsinline:1,rel:0},events:{onReady:()=>setNow(0)}})};if(window.YT?.Player)mount();else{const old=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{old?.();mount()}}return()=>{dead=true;clearInterval(timer.current);if(player.current?.destroy)player.current.destroy();player.current=null}},[vid,selected]);
  useEffect(()=>{clearInterval(timer.current);if(vid)timer.current=setInterval(()=>{try{if(player.current?.getCurrentTime)setNow(player.current.getCurrentTime())}catch{}},300);return()=>clearInterval(timer.current)},[vid]);
  const add=()=>{if(!player.current?.getCurrentTime)return;update({cues:[...cues,{id:String(Date.now()),at:player.current.getCurrentTime(),label:label.trim()||"응원 타이밍"}]});setLabel("")};
@@ -117,7 +127,7 @@ export default function App(){
  const connect=()=>{let id=getId(url);if(id){update({video:"https://www.youtube.com/watch?v="+id});setUrl("")}};
  const seek=at=>{player.current?.seekTo?.(at,true);player.current?.playVideo?.()};
  return <div className="shell"><header><div className="brand"><b>J</b> JANNABI <i>CHEER ARCHIVE</i></div><small> A LITTLE GUIDE FOR THE CROWD</small></header>
- <main><section className="hero"><div><label>GROUP SOUND · SINCE 2014</label><h1>노래가 시작되면,<br/><em>우리의 목소리도</em> 시작돼.</h1><p>잔나비의 노래를 고르고, 나만의 응원 타이밍을 기록해 보세요.</p><small>VOL. 01　—　THE FAN'S NOTEBOOK</small></div><div className="vinyl"><div><b>J</b><small>JANNABI<br/>SIDE A</small></div></div></section>
+ <main><section className="hero"><div><label>GROUP SOUND · SINCE 2014</label><h1 key={heroIndex} className="hero-phrase">{heroLines[heroIndex]}</h1><p>오래된 노래와 오늘의 목소리가 만나는 곳.</p><small>THE SOUND OF OUR YOUTH　✳　VOL. 01</small></div><div className="vinyl"><div><b>J</b><small>JANNABI<br/>SIDE A</small></div></div></section>
  <aside className="notice">●　<b>응원법 안내</b> — 확인된 자료만 안내합니다. 검증되지 않은 응원 구호는 임의로 만들지 않으며, 직접 타이밍을 기록해 나만의 가이드를 만들 수 있어요.</aside>
  <div className="layout"><aside className="library"><label className="kicker">01 / SONG INDEX</label><div className="heading"><h2>곡 목록</h2><small>{list.length} TRACKS</small></div><input className="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="⌕  곡 제목 검색"/><select value={filter} onChange={e=>setFilter(e.target.value)}>{albums.map(a=><option key={a}>{a}</option>)}</select><div className="songs">{list.map((s,i)=><button className={s.id===selected?"chosen":""} key={s.id} onClick={()=>{setSelected(s.id);setPractice(false);setNow(0)}}><small>{String(i+1).padStart(2,"0")}</small><span><b>{s.title}</b><i>{s.album}</i></span>↗</button>)}{!list.length&&<p>검색 결과가 없어요.</p>}</div><p className="footnote">발매 정보 기반의 참고용 목록이며 전체 발매곡을 망라한다고 보장하지 않습니다.</p></aside>
  <section className="detail"><label className="kicker">02 / LISTEN & CHEER</label><div className="songtitle"><div><small>{song.album} · {song.year}</small><h2>{song.title}</h2><p>잔나비 · JANNABI</p></div><strong>TRACK<br/>{String(rows.indexOf(song)+1).padStart(2,"0")}</strong></div>
