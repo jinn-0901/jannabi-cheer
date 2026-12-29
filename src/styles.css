@@ -101,3 +101,14 @@ header .fanmade{
 @media(max-width:650px){
  header .fanmade{display:inline-flex!important;font-size:8px;padding:5px 6px;margin-left:8px}
 }
+
+.site-footer{
+ margin:36px auto 0;
+ padding:22px 18px 28px;
+ border-top:1px solid rgba(76,119,148,.35);
+ text-align:center;
+ color:#315a78;
+}
+.site-footer p{margin:0 0 7px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.site-footer small{display:block;font-size:10px;line-height:1.7;color:#5b7890}
+@media(max-width:650px){.site-footer{margin-top:26px;padding:18px 14px 24px}.site-footer p{font-size:11px}.site-footer small{font-size:9px}}
