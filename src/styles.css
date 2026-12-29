@@ -112,3 +112,9 @@ header .fanmade{
 .site-footer p{margin:0 0 7px;font-size:12px;font-weight:700;letter-spacing:.02em}
 .site-footer small{display:block;font-size:10px;line-height:1.7;color:#5b7890}
 @media(max-width:650px){.site-footer{margin-top:26px;padding:18px 14px 24px}.site-footer p{font-size:11px}.site-footer small{font-size:9px}}
+
+/* Override the legacy rule that hides every footer */
+.shell>.site-footer{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:10;width:100%;min-height:84px;margin:42px auto 0!important;padding:24px 18px 30px!important;border-top:1px solid rgba(36,79,114,.35);background:rgba(255,255,255,.22);text-align:center;color:#244f72!important}
+.shell>.site-footer p{display:block!important;color:#244f72!important;font-size:12px!important;font-weight:800;margin:0 0 8px!important}
+.shell>.site-footer small{display:block!important;visibility:visible!important;color:#315a78!important;font-size:10px!important;line-height:1.8}
+@media(max-width:650px){.shell>.site-footer{display:block!important;margin:32px auto 0!important;padding:22px 10px 30px!important}.shell>.site-footer p{font-size:11px!important}.shell>.site-footer small{font-size:9px!important}}
