@@ -100,7 +100,7 @@ const rows=[
 ["미아의 추억과 유니버스","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["모든 소년 소녀들3 : 글로리","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["사운드 오브 뮤직","사운드 오브 뮤직 pt.2 : LIFE","2025"]
-].map((r,i)=>({id:String(i),title:r[0],album:r[1],year:r[2]}));
+].map((r,i)=>({id:String(i),title:r[0],album:r[1],year:r[2]})).filter(r=>!/(?:^|[ (])inst\.?\b|eng\s*ver\.?|acoustic(?:\s*ver)?\.?/i.test(r.title));
 const heroLines=[
  {text:"나는 읽기 쉬운 마음이야",song:"주저하는 연인들을 위해"},
  {text:"우리 둘만의 비밀을 새겨요",song:"주저하는 연인들을 위해"},
