@@ -101,14 +101,21 @@ const rows=[
 ["모든 소년 소녀들3 : 글로리","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["사운드 오브 뮤직","사운드 오브 뮤직 pt.2 : LIFE","2025"]
 ].map((r,i)=>({id:String(i),title:r[0],album:r[1],year:r[2]}));
-const heroLines=["오래된 노래처럼, 오래 남을 순간.","오늘 밤은 조금 더 천천히 흘러가길.","우리의 계절은 아직 끝나지 않았으니까.","별빛 아래 다시 만나는 노래들.","잊고 있던 마음을 꺼내 듣는 시간.","노래가 흐르면, 기억도 함께 춤을 춘다.","청춘의 한 페이지를 함께 부르는 밤."];
+const heroLines=[
+ {text:"나는 읽기 쉬운 마음이야",song:"주저하는 연인들을 위해"},
+ {text:"우리 둘만의 비밀을 새겨요",song:"주저하는 연인들을 위해"},
+ {text:"뜨거운 여름밤은 가고",song:"뜨거운 여름밤은 가고 남은 건 볼품없지만"},
+ {text:"남은 건 볼품없지만",song:"뜨거운 여름밤은 가고 남은 건 볼품없지만"},
+ {text:"오월 하늘엔 휘파람이 분대요",song:"초록을거머쥔우리는"},
+ {text:"초록을 거머쥐고",song:"초록을거머쥔우리는"}
+];
 const KEY="jannabi-cheer-v1",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
 const getId=v=>{try{let u=new URL(v);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(v.trim())?v.trim():""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 export default function App(){
  const [data,setData]=useState(load),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[label,setLabel]=useState(""),[practice,setPractice]=useState(false),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
  const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",cues:[]},vid=getId(entry.video),cues=[...(entry.cues||[])].sort((a,b)=>a.at-b.at);
- const albums=["전체",...new Set(rows.map(x=>x.album))],list=useMemo(()=>rows.filter(x=>(filter==="전체"||x.album===filter)&&x.title.toLowerCase().includes(q.toLowerCase())),[filter,q]);
+ const albums=["전체",...new Set(rows.map(x=>x.album))],list=useMemo(()=>rows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const update=patch=>setData(old=>({...old,[selected]:{...(old[selected]||{video:"",cues:[]}),...patch}}));
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(data))},[data]);
  useEffect(()=>{const id=setInterval(()=>setHeroIndex(i=>(i+1)%heroLines.length),5200);return()=>clearInterval(id)},[]);
@@ -119,8 +126,8 @@ export default function App(){
  const connect=()=>{let id=getId(url);if(id){update({video:"https://www.youtube.com/watch?v="+id});setUrl("")}};
  const seek=at=>{player.current?.seekTo?.(at,true);player.current?.playVideo?.()};
  return <div className="shell"><header><div className="brand"><b>J</b> JANNABI <i>CHEER ARCHIVE</i></div></header>
- <main><section className="hero" aria-label="잔나비 사진 배경"><div className="hero-copy"><p className="hero-kicker">잔나비 응원법 아카이브</p><h1 key={heroIndex}>{heroLines[heroIndex]}</h1></div></section>
- <div className="layout"><aside className="library"><label className="kicker">01 / SONG INDEX</label><div className="heading"><h2>곡 목록</h2><small>{list.length} TRACKS</small></div><input className="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="⌕  곡 제목 검색"/><select value={filter} onChange={e=>setFilter(e.target.value)}>{albums.map(a=><option key={a}>{a}</option>)}</select><div className="songs">{list.map((s,i)=><button className={s.id===selected?"chosen":""} key={s.id} onClick={()=>{setSelected(s.id);setPractice(false);setNow(0)}}><small>{String(i+1).padStart(2,"0")}</small><span><b>{s.title}</b><i>{s.album}</i></span>↗</button>)}{!list.length&&<p>검색 결과가 없어요.</p>}</div></aside>
+ <main><section className="hero" aria-label="잔나비 사진 배경"><div className="hero-copy"><p className="hero-kicker">잔나비 응원법 아카이브</p><h1 key={heroIndex}>{heroLines[heroIndex].text}</h1><small className="hero-song">{heroLines[heroIndex].song}</small></div></section>
+ <div className="layout"><aside className="library"><label className="kicker">01 / SONG INDEX</label><div className="heading"><h2>곡 목록</h2><small>{list.length} TRACKS</small></div><input className="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="⌕  곡명 · 앨범 · 연도 검색"/><select value={filter} onChange={e=>setFilter(e.target.value)}>{albums.map(a=><option key={a}>{a}</option>)}</select><div className="songs">{list.map((s,i)=><button className={s.id===selected?"chosen":""} key={s.id} onClick={()=>{setSelected(s.id);setPractice(false);setNow(0)}}><small>{String(i+1).padStart(2,"0")}</small><span><b>{s.title}</b><i>{s.album}</i></span>↗</button>)}{!list.length&&<p>검색 결과가 없어요.</p>}</div></aside>
  <section className="detail"><label className="kicker">02 / LISTEN & CHEER</label><div className="songtitle"><div><small>{song.album} · {song.year}</small><h2>{song.title}</h2><p>잔나비 · JANNABI</p></div><strong>TRACK<br/>{String(rows.indexOf(song)+1).padStart(2,"0")}</strong></div>
  <div className="player"><div className="playerbar"><span>NOW PLAYING</span><span>● READY</span></div>{vid?<div className="video"><div ref={host}/></div>:<div className="videoempty"><b>▶</b><strong>이 곡의 재생 영상을 연결해 주세요</strong><span>YouTube 링크 또는 영상 ID를 입력하면 여기서 재생할 수 있어요.</span></div>}<div className="connect"><input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&connect()} placeholder="YouTube URL 붙여넣기"/><button onClick={connect}>영상 연결</button></div>{vid&&<div className="controls"><span>{time(now)}</span><div><i style={{width:Math.min(100,now/240*100)+"%"}}/></div><button onClick={()=>player.current?.playVideo?.()}>재생</button><button onClick={()=>player.current?.pauseVideo?.()}>일시정지</button></div>}</div>
  <div className="guidehead"><div><label className="kicker">03 / CHEER NOTES</label><h3>응원 타이밍 노트</h3></div><button className={practice?"on":""} onClick={()=>setPractice(!practice)}>{practice?"연습 모드 끄기":"연습 모드 시작"} ↗</button></div>
