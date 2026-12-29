@@ -134,5 +134,5 @@ export default function App(){
  {practice&&<div className="practice"><small>PRACTICE MODE</small><b>{active?.label||"다음 응원 타이밍을 기다리는 중"}</b><span>{active?"지금 함께 외쳐 보세요 · "+time(active.at):"영상이 재생되면 등록한 타이밍에 맞춰 안내할게요."}</span></div>}
  <div className="editor"><div><b>현재 재생 위치에 타이밍 추가</b><small>영상을 재생한 뒤, 응원할 순간에 버튼을 눌러 저장하세요.</small></div><div className="editrow"><input value={label} onChange={e=>setLabel(e.target.value)} onKeyDown={e=>e.key==="Enter"&&add()} placeholder="예: 후렴 시작 / 다 같이 박수"/><button disabled={!vid} onClick={add}>＋ 타이밍 기록</button></div></div>
  <div className="cuehead"><b>내 응원 타이밍</b><small>{cues.length} NOTES</small></div>{cues.length?<div className="cues">{cues.map(c=><div className={active?.id===c.id?"cue current":"cue"} key={c.id}><button onClick={()=>seek(c.at)}>{time(c.at)} ↗</button><span>{c.label}</span><button className="remove" onClick={()=>update({cues:cues.filter(x=>x.id!==c.id)})}>×</button></div>)}</div>:<div className="empty">아직 기록된 타이밍이 없어요. 영상을 연결하고 첫 응원 포인트를 추가해 보세요.</div>}</section></div>
- </main></div>
+ </main><footer className="site-footer"><p>이 사이트는 잔나비 팬이 만든 비공식 팬메이드 사이트입니다.</p><small>잔나비 및 관련 권리자와 공식적인 관계가 없으며, 소속사 또는 아티스트가 운영·제작하는 공식 사이트가 아닙니다.</small></footer></div>
 }
