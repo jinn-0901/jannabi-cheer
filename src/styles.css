@@ -51,3 +51,30 @@ input,textarea,[contenteditable="true"]{
   user-select:text;
   -webkit-touch-callout:default;
 }
+
+/* Keep the rotating headline clear of the members' faces */
+header{position:relative}
+.brand{gap:10px}
+.brand img{display:block;width:58px;height:28px;object-fit:contain;flex:none}
+.brand span{display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal}
+.fanmade{font:9px 'DM Mono',monospace;letter-spacing:.14em;color:#426783;border:1px solid #8baec5;padding:5px 7px;border-radius:2px}
+.hero{background-position:center 34%}
+.hero:after{content:"";position:absolute;inset:45% 0 0;left:0;bottom:0;right:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(5,29,49,.18) 28%,rgba(5,29,49,.78) 100%)}
+.hero-copy{top:auto;bottom:7%;left:5%;max-width:88%;z-index:2}
+.hero-copy .hero-kicker{margin-bottom:12px}
+.hero-copy h1{max-width:760px;font-size:clamp(25px,4.2vw,48px);line-height:1.18}
+.hero-copy .hero-song{margin-top:10px}
+@media(max-width:650px){
+ header{height:62px}
+ .brand img{width:48px;height:24px}
+ .brand span{font-size:11px;gap:5px}
+ .brand i{font-size:8px;margin-left:0}
+ .fanmade{font-size:8px;padding:4px 5px}
+ .hero{height:360px;min-height:0;background-position:56% 32%}
+ .hero:after{inset:48% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(5,29,49,.3) 25%,rgba(5,29,49,.86) 100%)}
+ .hero-copy{left:5%;bottom:7%;max-width:90%}
+ .hero-copy .hero-kicker{font-size:9px;padding:6px 9px;margin-bottom:10px}
+ .hero-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.2}
+ .hero-copy .hero-song{font-size:9px;margin-top:8px}
+}
