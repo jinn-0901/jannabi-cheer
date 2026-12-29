@@ -101,7 +101,8 @@ const rows=[
 ["모든 소년 소녀들3 : 글로리","사운드 오브 뮤직 pt.2 : LIFE","2025"],
 ["사운드 오브 뮤직","사운드 오브 뮤직 pt.2 : LIFE","2025"]
 ].map((r,i)=>({id:String(i),title:r[0],album:r[1],year:r[2]}));
-const heroLines=["오래된 노래처럼, 오래 남을 순간.","오늘 밤은 조금 더 천천히 흘러가길.","우리의 계절은 아직 끝나지 않았으니까.","별빛 아래 다시 만나는 노래들.","잊고 있던 마음을 꺼내 듣는 시간.","노래가 흐르면, 기억도 함께 춤을 춘다.","청춘의 한 페이지를 함께 부르는 밤."];\nconst KEY="jannabi-cheer-v1",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const heroLines=["오래된 노래처럼, 오래 남을 순간.","오늘 밤은 조금 더 천천히 흘러가길.","우리의 계절은 아직 끝나지 않았으니까.","별빛 아래 다시 만나는 노래들.","잊고 있던 마음을 꺼내 듣는 시간.","노래가 흐르면, 기억도 함께 춤을 춘다.","청춘의 한 페이지를 함께 부르는 밤."];
+const KEY="jannabi-cheer-v1",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
 const getId=v=>{try{let u=new URL(v);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(v.trim())?v.trim():""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 export default function App(){
