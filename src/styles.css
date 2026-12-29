@@ -382,3 +382,50 @@ header .fanmade{
   color:#102b42!important;
   font-weight:800!important;
 }
+
+
+/* Larger lyric typography; cheer marking stays neutral and non-active */
+.lyric-text{
+  font-size:clamp(19px,2.35vw,25px)!important;
+}
+.lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  border-left:0!important;
+  background:rgba(190,218,234,.2)!important;
+  box-shadow:none!important;
+}
+.lyric-line.cheer-line .lyric-text{
+  color:#24445d!important;
+  font-weight:700!important;
+  font-size:clamp(19px,2.35vw,25px)!important;
+}
+.lyric-line.cheer-line .cheer-tag{
+  padding:7px 12px!important;
+  font-size:11px!important;
+  line-height:1.25;
+  font-weight:800!important;
+  border-radius:5px;
+  background:#f2e7c9!important;
+  border:1px solid #cbb77f!important;
+  color:#66552e!important;
+}
+.lyric-line.playing.cheer-line{
+  background:rgba(255,255,255,.82)!important;
+  border-left:0!important;
+  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
+}
+.lyric-line.playing.cheer-line .lyric-text{
+  color:#102b42!important;
+  font-weight:800!important;
+}
+@media(max-width:650px){
+  .lyric-text,
+  .lyric-line.cheer-line .lyric-text,
+  .lyric-line.cheer-line.playing .lyric-text{
+    font-size:18px!important;
+  }
+  .lyric-line.cheer-line .cheer-tag{
+    padding:6px 10px!important;
+    font-size:10px!important;
+  }
+}
