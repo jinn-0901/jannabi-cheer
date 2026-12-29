@@ -113,7 +113,7 @@ const heroLines=[
  {text:"초록을 거머쥐고",song:"초록을거머쥔우리는"}
 ];
 
-const getId=v=>{try{let u=new URL(v);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(v.trim())?v.trim():""}};
+const getId=v=>{const value=String(v??"").trim();if(!value)return "";try{const u=new URL(value);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\\w-]{11}$/.test(value)?value:""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 function App(){
  const adminPath=window.location.pathname.replace(/\/+$/,"").endsWith("/admin");
@@ -128,7 +128,7 @@ function AdminPage(){
 }
 function ArchiveApp({isAdmin=false,user=null}){
  const [data,setData]=useState({}),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[lyricText,setLyricText]=useState(""),[lyricCheer,setLyricCheer]=useState(false),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
- const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",lyrics:[]},vid=getId(entry.video),lyrics=[...(entry.lyrics||[])].sort((a,b)=>a.at-b.at);
+ const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",lyrics:[]},vid=getId(entry.video),lyrics=(Array.isArray(entry.lyrics)?entry.lyrics:[]).slice().sort((a,b)=>(Number(a.at)||0)-(Number(b.at)||0));
  const availableRows=isAdmin?rows:rows.filter(x=>Boolean(getId(data[x.id]?.video))||(data[x.id]?.lyrics||[]).length>0),albums=["전체",...new Set(availableRows.map(x=>x.album))],list=useMemo(()=>availableRows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q,availableRows]);
  useEffect(()=>{if(!isAdmin&&list.length&&!list.some(x=>x.id===selected)){setSelected(list[0].id);setNow(0)}},[isAdmin,list,selected]);
  const update=async patch=>{
