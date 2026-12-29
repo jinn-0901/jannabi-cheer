@@ -193,3 +193,22 @@ header .fanmade{
  .lyric-line.cheer-line .lyric-text{font-size:17px}
  .lyric-line.cheer-line .cheer-tag{padding:4px 7px;font-size:8px}
 }
+
+
+/* Lyrics list scrolls vertically only, like the song index */
+.lyrics-list{
+  overflow-y:auto;
+  overflow-x:hidden;
+  touch-action:pan-y;
+  overscroll-behavior-x:contain;
+}
+.lyric-line,
+.lyric-line.playing,
+.lyric-line.playing.cheer-line{
+  transform:none;
+  max-width:100%;
+  min-width:0;
+}
+.lyric-text{
+  overflow-wrap:anywhere;
+}
