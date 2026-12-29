@@ -1,4 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
+import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from "firebase/auth";
+import {collection,doc,onSnapshot,serverTimestamp,setDoc} from "firebase/firestore";
+import {auth,db} from "./firebase";
 import "./styles.css";
 const rows=[
 ["로켓트","로켓트","2014"],
@@ -109,30 +112,49 @@ const heroLines=[
  {text:"오월 하늘엔 휘파람이 분대요",song:"초록을거머쥔우리는"},
  {text:"초록을 거머쥐고",song:"초록을거머쥔우리는"}
 ];
-const KEY="jannabi-cheer-v1",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+
 const getId=v=>{try{let u=new URL(v);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(v.trim())?v.trim():""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
-export default function App(){
- const [data,setData]=useState(load),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[label,setLabel]=useState(""),[practice,setPractice]=useState(false),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
+function App(){
+ const adminPath=window.location.pathname.replace(/\/+$/,"").endsWith("/admin");
+ return adminPath?<AdminPage/>:<ArchiveApp/>;
+}
+function AdminPage(){
+ const [user,setUser]=useState(null),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ useEffect(()=>onAuthStateChanged(auth,setUser),[]);
+ const login=async e=>{e.preventDefault();setBusy(true);setError("");try{await signInWithEmailAndPassword(auth,email.trim(),password)}catch(err){setError("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.")}finally{setBusy(false)}};
+ if(user)return <ArchiveApp isAdmin={true} user={user}/>;
+ return <main className="admin-login"><form onSubmit={login}><p className="kicker">JANNABI CHEER ARCHIVE</p><h1>관리자 로그인</h1><label>이메일</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="username"/><label>비밀번호</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/>{error&&<p className="admin-error">{error}</p>}<button disabled={busy}>{busy?"로그인 중…":"로그인"}</button><a href="/jannabi-cheer/">아카이브로 돌아가기</a></form></main>;
+}
+function ArchiveApp({isAdmin=false,user=null}){
+ const [data,setData]=useState({}),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[label,setLabel]=useState(""),[practice,setPractice]=useState(false),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
  const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",cues:[]},vid=getId(entry.video),cues=[...(entry.cues||[])].sort((a,b)=>a.at-b.at);
  const albums=["전체",...new Set(rows.map(x=>x.album))],list=useMemo(()=>rows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q]);
- const update=patch=>setData(old=>({...old,[selected]:{...(old[selected]||{video:"",cues:[]}),...patch}}));
- useEffect(()=>{localStorage.setItem(KEY,JSON.stringify(data))},[data]);
+ const update=async patch=>{
+   if(!isAdmin)return;
+   const next={...(data[selected]||{video:"",cues:[]}),...patch};
+   try{await setDoc(doc(db,"songs",selected),{...next,updatedAt:serverTimestamp()},{merge:true})}
+   catch(e){window.alert("저장하지 못했어요. Firestore 보안 규칙을 확인해 주세요.");}
+ };
+ useEffect(()=>onSnapshot(collection(db,"songs"),snap=>{
+   const next={};snap.forEach(d=>{next[d.id]=d.data()});setData(next);
+ },()=>setData({})),[]);
  useEffect(()=>{const id=setInterval(()=>setHeroIndex(i=>(i+1)%heroLines.length),5200);return()=>clearInterval(id)},[]);
  useEffect(()=>{if(!vid||!host.current){if(player.current?.destroy)player.current.destroy();player.current=null;return}let dead=false;const mount=()=>{if(dead||!window.YT?.Player||!host.current)return;if(player.current?.destroy)player.current.destroy();player.current=new window.YT.Player(host.current,{videoId:vid,playerVars:{playsinline:1,rel:0},events:{onReady:()=>setNow(0)}})};if(window.YT?.Player)mount();else{const old=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{old?.();mount()}}return()=>{dead=true;clearInterval(timer.current);if(player.current?.destroy)player.current.destroy();player.current=null}},[vid,selected]);
  useEffect(()=>{clearInterval(timer.current);if(vid)timer.current=setInterval(()=>{try{if(player.current?.getCurrentTime)setNow(player.current.getCurrentTime())}catch{}},300);return()=>clearInterval(timer.current)},[vid]);
  const add=()=>{if(!player.current?.getCurrentTime)return;update({cues:[...cues,{id:String(Date.now()),at:player.current.getCurrentTime(),label:label.trim()||"응원 타이밍"}]});setLabel("")};
  const active=[...cues].reverse().find(c=>now>=c.at&&now<c.at+5);
- const connect=()=>{let id=getId(url);if(id){update({video:"https://www.youtube.com/watch?v="+id});setUrl("")}};
+ const connect=()=>{let id=getId(url);if(id&&isAdmin){update({video:"https://www.youtube.com/watch?v="+id});setUrl("")}};
  const seek=at=>{player.current?.seekTo?.(at,true);player.current?.playVideo?.()};
- return <div className="shell"><header><div className="brand"><img src={process.env.PUBLIC_URL + "/jannabi-logo.svg"} alt="Group Sound JANNABI" /> <span>JANNABI <i>CHEER ARCHIVE</i></span></div><small className="fanmade">FAN-MADE</small></header>
+ return <div className="shell"><header><div className="brand"><img src={process.env.PUBLIC_URL + "/jannabi-logo.svg"} alt="Group Sound JANNABI" /> <span>JANNABI <i>CHEER ARCHIVE</i></span></div><small className="fanmade">FAN-MADE</small></header>{isAdmin&&<div className="admin-bar"><span>관리자 모드 · {user?.email}</span><button onClick={()=>signOut(auth)}>로그아웃</button></div>}
  <main><section className="hero" aria-label="잔나비 사진 배경"><div className="hero-copy"><p className="hero-kicker">잔나비 응원법 아카이브</p><h1 key={heroIndex}>{heroLines[heroIndex].text}</h1><small className="hero-song">{heroLines[heroIndex].song}</small></div></section>
  <div className="layout"><aside className="library"><label className="kicker">01 / SONG INDEX</label><div className="heading"><h2>곡 목록</h2><small>{list.length} TRACKS</small></div><input className="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="⌕  곡명 · 앨범 · 연도 검색"/><select value={filter} onChange={e=>setFilter(e.target.value)}>{albums.map(a=><option key={a}>{a}</option>)}</select><div className="songs">{list.map((s,i)=><button className={s.id===selected?"chosen":""} key={s.id} onClick={()=>{setSelected(s.id);setPractice(false);setNow(0)}}><small>{String(i+1).padStart(2,"0")}</small><span><b>{s.title}</b><i>{s.album}</i></span>↗</button>)}{!list.length&&<p>검색 결과가 없어요.</p>}</div></aside>
  <section className="detail"><label className="kicker">02 / LISTEN & CHEER</label><div className="songtitle"><div><small>{song.album} · {song.year}</small><h2>{song.title}</h2><p>잔나비 · JANNABI</p></div><strong>TRACK<br/>{String(rows.indexOf(song)+1).padStart(2,"0")}</strong></div>
- <div className="player"><div className="playerbar"><span>NOW PLAYING</span><span>● READY</span></div>{vid?<div className="video"><div ref={host}/></div>:<div className="videoempty"><b>▶</b><strong>이 곡의 재생 영상을 연결해 주세요</strong><span>YouTube 링크 또는 영상 ID를 입력하면 여기서 재생할 수 있어요.</span></div>}<div className="connect"><input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&connect()} placeholder="YouTube URL 붙여넣기"/><button onClick={connect}>영상 연결</button></div>{vid&&<div className="controls"><span>{time(now)}</span><div><i style={{width:Math.min(100,now/240*100)+"%"}}/></div><button onClick={()=>player.current?.playVideo?.()}>재생</button><button onClick={()=>player.current?.pauseVideo?.()}>일시정지</button></div>}</div>
+ <div className="player"><div className="playerbar"><span>NOW PLAYING</span><span>● READY</span></div>{vid?<div className="video"><div ref={host}/></div>:<div className="videoempty"><b>▶</b><strong>이 곡의 재생 영상을 연결해 주세요</strong><span>YouTube 링크 또는 영상 ID를 입력하면 여기서 재생할 수 있어요.</span></div>}{isAdmin&&<div className="connect"><input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&connect()} placeholder="YouTube URL 붙여넣기"/><button onClick={connect}>영상 연결</button></div>}{vid&&<div className="controls"><span>{time(now)}</span><div><i style={{width:Math.min(100,now/240*100)+"%"}}/></div><button onClick={()=>player.current?.playVideo?.()}>재생</button><button onClick={()=>player.current?.pauseVideo?.()}>일시정지</button></div>}</div>
  <div className="guidehead"><div><label className="kicker">03 / CHEER NOTES</label><h3>응원 타이밍 노트</h3></div><button className={practice?"on":""} onClick={()=>setPractice(!practice)}>{practice?"연습 모드 끄기":"연습 모드 시작"} ↗</button></div>
  {practice&&<div className="practice"><small>PRACTICE MODE</small><b>{active?.label||"다음 응원 타이밍을 기다리는 중"}</b><span>{active?"지금 함께 외쳐 보세요 · "+time(active.at):"영상이 재생되면 등록한 타이밍에 맞춰 안내할게요."}</span></div>}
- <div className="editor"><div><b>현재 재생 위치에 타이밍 추가</b><small>영상을 재생한 뒤, 응원할 순간에 버튼을 눌러 저장하세요.</small></div><div className="editrow"><input value={label} onChange={e=>setLabel(e.target.value)} onKeyDown={e=>e.key==="Enter"&&add()} placeholder="예: 후렴 시작 / 다 같이 박수"/><button disabled={!vid} onClick={add}>＋ 타이밍 기록</button></div></div>
- <div className="cuehead"><b>내 응원 타이밍</b><small>{cues.length} NOTES</small></div>{cues.length?<div className="cues">{cues.map(c=><div className={active?.id===c.id?"cue current":"cue"} key={c.id}><button onClick={()=>seek(c.at)}>{time(c.at)} ↗</button><span>{c.label}</span><button className="remove" onClick={()=>update({cues:cues.filter(x=>x.id!==c.id)})}>×</button></div>)}</div>:<div className="empty">아직 기록된 타이밍이 없어요. 영상을 연결하고 첫 응원 포인트를 추가해 보세요.</div>}</section></div>
+ {isAdmin&&<div className="editor"><div><b>현재 재생 위치에 타이밍 추가</b><small>영상을 재생한 뒤, 응원할 순간에 버튼을 눌러 저장하세요.</small></div><div className="editrow"><input value={label} onChange={e=>setLabel(e.target.value)} onKeyDown={e=>e.key==="Enter"&&add()} placeholder="예: 후렴 시작 / 다 같이 박수"/><button disabled={!vid} onClick={add}>＋ 타이밍 기록</button></div></div>}
+ <div className="cuehead"><b>응원 타이밍</b><small>{cues.length} NOTES</small></div>{cues.length?<div className="cues">{cues.map(c=><div className={active?.id===c.id?"cue current":"cue"} key={c.id}><button onClick={()=>seek(c.at)}>{time(c.at)} ↗</button><span>{c.label}</span>{isAdmin&&<button className="remove" onClick={()=>update({cues:cues.filter(x=>x.id!==c.id)})}>×</button>}</div>)}</div>:<div className="empty">아직 기록된 타이밍이 없어요. 영상을 연결하고 첫 응원 포인트를 추가해 보세요.</div>}</section></div>
  </main><footer className="site-footer"><p>이 사이트는 잔나비 팬이 만든 비공식 팬메이드 사이트입니다.</p><small>잔나비 및 관련 권리자와 공식적인 관계가 없으며, 소속사 또는 아티스트가 운영·제작하는 공식 사이트가 아닙니다.</small></footer></div>
 }
+export default App;
