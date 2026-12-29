@@ -478,3 +478,36 @@ header .fanmade{
   .lyric-line{gap:6px}
   .lyric-line .lyric-text{min-width:0}
 }
+
+
+/* Final lyric layout polish: remove the seam between consecutive cheer lines */
+.lyric-line.cheer-line + .lyric-line.cheer-line{
+  border-top:0!important;
+  margin-top:-9px;
+}
+
+/* A hidden group badge must not reserve horizontal space */
+.lyric-line.cheer-line + .lyric-line.cheer-line .cheer-tag{
+  display:none!important;
+}
+
+/* Let lyric text use the full row width beside only the visible controls */
+.lyric-line{
+  display:flex;
+  width:100%;
+  min-width:0;
+  align-items:center;
+  gap:8px;
+}
+.lyric-line .lyric-text{
+  flex:1 1 0!important;
+  width:0!important;
+  max-width:none!important;
+  min-width:0!important;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.lyric-line .cheer-tag,
+.lyric-line .lyric-remove{
+  flex:0 0 auto;
+}
