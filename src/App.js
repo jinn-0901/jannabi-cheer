@@ -113,7 +113,7 @@ const heroLines=[
  {text:"초록을 거머쥐고",song:"초록을거머쥔우리는"}
 ];
 
-const getId=v=>{const value=String(v??"").trim();if(!value)return "";try{const u=new URL(value);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\\w-]{11}$/.test(value)?value:""}};
+const getId=v=>{const value=String(v??"").trim();if(!value)return "";try{const u=new URL(value);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(value)?value:""}};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 function App(){
  const adminPath=window.location.pathname.replace(/\/+$/,"").endsWith("/admin");
