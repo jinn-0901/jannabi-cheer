@@ -683,3 +683,73 @@ header .fanmade{
   .lyric-inline-edit .lyric-save,
   .lyric-inline-edit .lyric-cancel{width:100%}
 }
+
+
+/* Explicit editing state: avoid relying on :has() in mobile browsers */
+.lyric-line.editing-line,
+.lyric-line.editing-line.playing,
+.lyric-line.editing-line.cheer-line{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:14px!important;
+  margin:8px 0!important;
+  overflow:visible!important;
+  opacity:1!important;
+  transform:none!important;
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid #9bbbd0!important;
+  border-radius:8px!important;
+  box-shadow:0 2px 12px rgba(36,79,114,.08)!important;
+}
+.lyric-line.editing-line .lyric-inline-edit{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:12px!important;
+  padding:0!important;
+}
+.lyric-line.editing-line .lyric-edit-text{
+  display:block!important;
+  flex:none!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:52px!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  font-size:16px!important;
+}
+.lyric-line.editing-line .lyric-time-edit{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  width:100%!important;
+  gap:8px!important;
+}
+.lyric-line.editing-line .lyric-time-edit input{
+  width:150px!important;
+  max-width:100%!important;
+  min-height:42px!important;
+  font-size:16px!important;
+}
+.lyric-line.editing-line .lyric-save,
+.lyric-line.editing-line .lyric-cancel{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:46px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  font-size:15px!important;
+}
+@media(max-width:650px){
+  .lyric-line.editing-line{padding:12px!important}
+  .lyric-line.editing-line .lyric-inline-edit{gap:10px!important}
+  .lyric-line.editing-line .lyric-time-edit input{width:100%!important;max-width:180px!important}
+}
