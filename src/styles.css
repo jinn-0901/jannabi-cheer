@@ -242,3 +242,51 @@ header .fanmade{
   .lyric-line.cheer-line .lyric-text,
   .lyric-line.cheer-line.playing .lyric-text{font-size:17px}
 }
+
+
+/* Subtle cheer marker: keep it visually separate from the active lyric */
+.lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  opacity:.78!important;
+  padding:7px 12px;
+  min-height:43px;
+  background:rgba(191,219,234,.28)!important;
+  border-left:2px solid #8eafc4!important;
+  border-radius:5px;
+  box-shadow:none!important;
+}
+.lyric-line.cheer-line .lyric-text,
+.lyric-line.cheer-line.playing .lyric-text{
+  color:#315f7e!important;
+  font-weight:600!important;
+  font-size:clamp(16px,2vw,21px);
+  letter-spacing:normal;
+}
+.lyric-line.cheer-line .cheer-tag{
+  padding:3px 6px;
+  border:1px solid #d6c28b!important;
+  border-radius:3px;
+  background:#f3e8c8!important;
+  color:#6c5828!important;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.lyric-line.cheer-line .lyric-remove{color:#7896aa!important}
+/* When the line is actually playing, the active-lyric style takes priority */
+.lyric-line.playing.cheer-line{
+  opacity:1!important;
+  background:rgba(255,255,255,.78)!important;
+  border-left:3px solid #285b83!important;
+  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
+}
+.lyric-line.playing.cheer-line .lyric-text{
+  color:#102b42!important;
+  font-weight:800!important;
+}
+@media(max-width:650px){
+  .lyric-line.cheer-line,
+  .lyric-line.cheer-line.playing{padding:7px 8px;min-height:43px}
+  .lyric-line.cheer-line .lyric-text,
+  .lyric-line.cheer-line.playing .lyric-text{font-size:16px}
+}
