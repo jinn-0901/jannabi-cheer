@@ -521,7 +521,7 @@ header .fanmade{
   border-radius:5px;
   background:rgba(255,255,255,.42);
   color:#45677f;
-  font:600 12px inherit;
+  font:600 12px/1.2 Manrope, "Apple SD Gothic Neo", sans-serif;
   cursor:pointer;
 }
 .lyric-inline-edit{
@@ -541,7 +541,7 @@ header .fanmade{
   border-radius:6px;
   background:rgba(255,255,255,.75);
   color:#24445d;
-  font:500 16px/1.4 inherit;
+  font:500 16px/1.4 Manrope, "Apple SD Gothic Neo", sans-serif;
 }
 .lyric-time-edit{
   display:flex;
@@ -578,4 +578,34 @@ header .fanmade{
   .lyric-inline-edit{gap:8px}
   .lyric-inline-edit .lyric-edit-text{font-size:16px}
   .lyric-time-edit{flex:1 1 100%}
+}
+
+
+/* Ensure admin edit controls inherit the archive's typography and layout */
+.lyric-line .lyric-inline-edit{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+}
+.lyric-line .lyric-inline-edit input,
+.lyric-line .lyric-inline-edit button,
+.lyric-line .lyric-inline-edit label{
+  font-family:Manrope,"Apple SD Gothic Neo",sans-serif;
+}
+.lyric-line .lyric-inline-edit .lyric-edit-text{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  flex:1 1 100%;
+  height:auto;
+  line-height:1.5;
+}
+.lyric-line .lyric-inline-edit .lyric-time-edit input{
+  box-sizing:border-box;
+  height:36px;
+}
+.lyric-line .lyric-inline-edit .lyric-save,
+.lyric-line .lyric-inline-edit .lyric-cancel{
+  min-height:36px;
+  font-weight:700;
 }
