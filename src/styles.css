@@ -290,3 +290,54 @@ header .fanmade{
   .lyric-line.cheer-line .lyric-text,
   .lyric-line.cheer-line.playing .lyric-text{font-size:16px}
 }
+
+
+/* Refined cheer groups: stronger type, one badge per consecutive group */
+.lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  opacity:.9!important;
+  background:rgba(185,216,234,.48)!important;
+  border-left:3px solid #5d8eae!important;
+  border-radius:5px;
+}
+.lyric-line.cheer-line .lyric-text,
+.lyric-line.cheer-line.playing .lyric-text{
+  color:#173f5d!important;
+  font-weight:750!important;
+}
+.lyric-line.cheer-line .cheer-tag{
+  padding:5px 10px;
+  background:#e8d39b!important;
+  border:1px solid #c6aa65!important;
+  color:#284b64!important;
+  font-size:9px;
+  font-weight:800;
+  border-radius:4px;
+}
+/* Join adjacent cheer lines into a single visual block */
+.lyric-line.cheer-line + .lyric-line.cheer-line{
+  margin-top:-9px;
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+  border-left:3px solid #5d8eae!important;
+}
+.lyric-line.cheer-line:has(+ .lyric-line.cheer-line){
+  border-bottom-left-radius:0;
+  border-bottom-right-radius:0;
+}
+/* Only the first line in a consecutive cheer group carries the badge */
+.lyric-line.cheer-line + .lyric-line.cheer-line .cheer-tag{
+  visibility:hidden;
+}
+.lyric-line.playing.cheer-line{
+  background:rgba(255,255,255,.84)!important;
+  border-left:3px solid #285b83!important;
+  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
+}
+.lyric-line.playing.cheer-line .lyric-text{
+  color:#102b42!important;
+  font-weight:800!important;
+}
+@media(max-width:650px){
+  .lyric-line.cheer-line .cheer-tag{padding:4px 8px;font-size:8px}
+}
