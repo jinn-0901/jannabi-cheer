@@ -129,7 +129,7 @@ function AdminPage(){
 function ArchiveApp({isAdmin=false,user=null}){
  const [data,setData]=useState({}),[selected,setSelected]=useState("0"),[q,setQ]=useState(""),[filter,setFilter]=useState("전체"),[url,setUrl]=useState(""),[label,setLabel]=useState(""),[now,setNow]=useState(0),[heroIndex,setHeroIndex]=useState(0);
  const player=useRef(null),host=useRef(null),timer=useRef(null),song=rows.find(x=>x.id===selected)||rows[0],entry=data[selected]||{video:"",cues:[]},vid=getId(entry.video),cues=[...(entry.cues||[])].sort((a,b)=>a.at-b.at);
- const albums=["전체",...new Set(rows.map(x=>x.album))],list=useMemo(()=>rows.filter(x=>(isAdmin||(data[x.id]?.cues||[]).length>0)&&(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q,data,isAdmin]);
+ const availableRows=isAdmin?rows:rows.filter(x=>(data[x.id]?.cues||[]).length>0),albums=["전체",...new Set(availableRows.map(x=>x.album))],list=useMemo(()=>availableRows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q,data,isAdmin]);
  useEffect(()=>{if(!isAdmin&&list.length&&!list.some(x=>x.id===selected)){setSelected(list[0].id);setNow(0)}},[isAdmin,list,selected]);
  const update=async patch=>{
    if(!isAdmin)return;
