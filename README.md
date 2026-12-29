@@ -11,6 +11,8 @@
 - 모바일·태블릿·데스크톱 반응형 레이아웃
 
 ## 실행
+
+Node.js 20 이상 권장.
 npm install 후 npm start
 
 ## 배포
