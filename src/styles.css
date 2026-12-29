@@ -444,3 +444,11 @@ header .fanmade{
 .lyric-line.cheer-line.playing .lyric-text{
   color:#a45d18!important;
 }
+
+
+/* Remove the tinted background from cheer-marked lyric rows */
+.lyric-line.cheer-line,
+.lyric-line.cheer-line + .lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  background:transparent!important;
+}
