@@ -145,7 +145,7 @@ function ArchiveApp({isAdmin=false,user=null}){
  useEffect(()=>{clearInterval(timer.current);if(vid)timer.current=setInterval(()=>{try{if(player.current?.getCurrentTime)setNow(player.current.getCurrentTime())}catch{}},300);return()=>clearInterval(timer.current)},[vid]);
  const addLyric=()=>{const text=lyricText.trim();if(!text||!player.current?.getCurrentTime)return;update({lyrics:[...lyrics,{id:String(Date.now()),at:player.current.getCurrentTime(),text,cheer:lyricCheer}]});setLyricText("");setLyricCheer(false)};
  const activeIndex=lyrics.findIndex((line,i)=>now>=line.at&&(i===lyrics.length-1||now<lyrics[i+1].at));
- useEffect(()=>{if(activeIndex>=0)document.querySelector(".lyric-line.playing")?.scrollIntoView({behavior:"smooth",block:"center"})},[activeIndex]);
+ useEffect(()=>{if(activeIndex>=0)document.querySelector(".lyric-line.playing")?.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"})},[activeIndex]);
  const connect=()=>{let id=getId(url);if(id&&isAdmin){update({video:"https://www.youtube.com/watch?v="+id});setUrl("")}};
  const seek=at=>{player.current?.seekTo?.(at,true);player.current?.playVideo?.()};
  return <div className="shell"><header><div className="brand"><img src={process.env.PUBLIC_URL + "/jannabi-logo.svg"} alt="Group Sound JANNABI" /> <span>JANNABI <i>CHEER ARCHIVE</i></span></div><small className="fanmade">FAN-MADE</small></header>{isAdmin&&<div className="admin-bar"><span>관리자 모드 · {user?.email}</span><button onClick={()=>signOut(auth)}>로그아웃</button></div>}
