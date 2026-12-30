@@ -114,7 +114,22 @@ const heroLines=[
  {text:"초록을 거머쥐고",song:"초록을거머쥔우리는"}
 ];
 
-const getId=v=>{const value=String(v??"").trim();if(!value)return "";try{const u=new URL(value);return u.hostname.includes("youtu.be")?u.pathname.slice(1).split("/")[0]:u.searchParams.get("v")||""}catch{return /^[\w-]{11}$/.test(value)?value:""}};
+const getId=v=>{
+ const value=String(v??"").trim();
+ if(!value)return "";
+ if(/^[\\w-]{11}$/.test(value))return value;
+ try{
+  const u=new URL(value.startsWith("www.")?"https://"+value:value);
+  const host=u.hostname.toLowerCase().replace(/^www\\./,"").replace(/^m\\./,"");
+  if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";
+  if(host==="youtube.com"||host==="music.youtube.com"){
+   const parts=u.pathname.split("/").filter(Boolean);
+   if(u.pathname==="/watch")return u.searchParams.get("v")||"";
+   if(["shorts","embed","live","v"].includes(parts[0]))return parts[1]||"";
+  }
+ }catch{}
+ return "";
+};
 const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 function App(){
  const adminPath=window.location.pathname.replace(/\/+$/,"").endsWith("/admin");
@@ -133,10 +148,15 @@ function ArchiveApp({isAdmin=false,user=null}){
  const availableRows=isAdmin?rows:rows.filter(x=>x.title==="What’s up"||Boolean(getId(data[x.id]?.video))||(data[x.id]?.lyrics||[]).length>0),albums=["전체",...new Set(availableRows.map(x=>x.album))],list=useMemo(()=>availableRows.filter(x=>(filter==="전체"||x.album===filter)&&(x.title+" "+x.album+" "+x.year).toLowerCase().includes(q.toLowerCase())),[filter,q,availableRows]);
  useEffect(()=>{if(!isAdmin&&list.length&&!list.some(x=>x.id===selected)){setSelected(list[0].id);setNow(0)}},[isAdmin,list,selected]);
  const update=async patch=>{
-   if(!isAdmin)return;
+   if(!isAdmin)return false;
    const next={...(data[selected]||{video:"",cues:[]}),...patch};
-   try{await setDoc(doc(db,"songs",selected),{...next,updatedAt:serverTimestamp()},{merge:true})}
-   catch(e){window.alert("저장하지 못했어요. Firestore 보안 규칙을 확인해 주세요.");}
+   try{
+    await setDoc(doc(db,"songs",selected),{...next,updatedAt:serverTimestamp()},{merge:true});
+    return true;
+   }catch(e){
+    window.alert("저장하지 못했어요. Firestore 보안 규칙을 확인해 주세요.");
+    return false;
+   }
  };
  useEffect(()=>onSnapshot(collection(db,"songs"),snap=>{
    const next={};snap.forEach(d=>{next[d.id]=d.data()});setData(next);
@@ -150,13 +170,19 @@ function ArchiveApp({isAdmin=false,user=null}){
  const saveEdit=line=>{const text=editLyricText.trim(),at=Number(editLyricAt);if(!text||!Number.isFinite(at)||at<0){window.alert("가사와 올바른 재생 시간을 입력해 주세요.");return}update({lyrics:lyrics.map(x=>x.id===line.id?{...x,text,at,cheer:editLyricCheer}:x)});cancelEdit()};
  const activeIndex=lyrics.findIndex((line,i)=>now>=line.at&&(i===lyrics.length-1||now<lyrics[i+1].at));
  useEffect(()=>{if(activeIndex>=0)document.querySelector(".lyric-line.playing")?.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"})},[activeIndex]);
- const connect=()=>{let id=getId(url);if(id&&isAdmin){update({video:"https://www.youtube.com/watch?v="+id});setUrl("")}};
+ const connect=async()=>{
+  if(!isAdmin)return;
+  const id=getId(url);
+  if(!id){window.alert("올바른 YouTube 링크 또는 11자리 영상 ID를 입력해 주세요.");return}
+  const saved=await update({video:"https://www.youtube.com/watch?v="+id});
+  if(saved)setUrl("");
+ };
  const seek=at=>{player.current?.seekTo?.(at,true);player.current?.playVideo?.()};
  return <div className="shell"><header><div className="brand"><img src={process.env.PUBLIC_URL + "/jannabi-logo.svg"} alt="Group Sound JANNABI" /> <span>JANNABI <i>CHEER ARCHIVE</i></span></div><small className="fanmade">FAN-MADE</small></header>{isAdmin&&<div className="admin-bar"><span>관리자 모드 · {user?.email}</span><button onClick={()=>signOut(auth)}>로그아웃</button></div>}
  <main><section className="hero" aria-label="잔나비 사진 배경"><div className="hero-copy"><p className="hero-kicker">잔나비 응원법 아카이브</p><h1 key={heroIndex}>{heroLines[heroIndex].text}</h1><small className="hero-song">{heroLines[heroIndex].song}</small></div></section>
  <div className="layout"><aside className="library"><label className="kicker">01 / SONG INDEX</label><div className="heading"><h2>곡 목록</h2><small>{list.length} TRACKS</small></div><input className="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="⌕  곡명 · 앨범 · 연도 검색"/><select value={filter} onChange={e=>setFilter(e.target.value)}>{albums.map(a=><option key={a}>{a}</option>)}</select><div className="songs">{list.map((s,i)=><button className={s.id===selected?"chosen":""} key={s.id} onClick={()=>{setSelected(s.id);setNow(0)}}><small>{String(i+1).padStart(2,"0")}</small><span><b>{s.title}</b><i>{s.album}</i></span>↗</button>)}{!list.length&&<p>검색 결과가 없어요.</p>}</div></aside>
  <section className="detail"><label className="kicker">02 / LISTEN & CHEER</label><div className="songtitle"><div><small>{song.album} · {song.year}</small><h2>{song.title}</h2><p>잔나비 · JANNABI</p></div><strong>TRACK<br/>{String(rows.indexOf(song)+1).padStart(2,"0")}</strong></div>
- <div className="player"><div className="playerbar"><span>NOW PLAYING</span><span>● READY</span></div>{vid?<div className="video"><div ref={host}/></div>:<div className="videoempty"><b>▶</b><strong>이 곡의 재생 영상을 연결해 주세요</strong><span>YouTube 링크 또는 영상 ID를 입력하면 여기서 재생할 수 있어요.</span></div>}{isAdmin&&<div className="connect"><input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&connect()} placeholder="YouTube URL 붙여넣기"/><button onClick={connect}>영상 연결</button></div>}{vid&&<div className="controls"><span>{time(now)}</span><div><i style={{width:Math.min(100,now/240*100)+"%"}}/></div><button onClick={()=>player.current?.playVideo?.()}>재생</button><button onClick={()=>player.current?.pauseVideo?.()}>일시정지</button></div>}</div>
+ <div className="player"><div className="playerbar"><span>NOW PLAYING</span><span>● READY</span></div>{vid?<div className="video"><div ref={host}/></div>:<div className="videoempty"><b>▶</b><strong>이 곡의 재생 영상을 연결해 주세요</strong><span>YouTube 링크 또는 영상 ID를 입력하면 여기서 재생할 수 있어요.</span></div>}{isAdmin&&<div className="connect"><input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&connect()} placeholder="YouTube URL 붙여넣기"/><button onClick={connect}>{vid?"영상 변경":"영상 연결"}</button></div>}{vid&&<div className="controls"><span>{time(now)}</span><div><i style={{width:Math.min(100,now/240*100)+"%"}}/></div><button onClick={()=>player.current?.playVideo?.()}>재생</button><button onClick={()=>player.current?.pauseVideo?.()}>일시정지</button></div>}</div>
  <div className="guidehead"><div><label className="kicker">03 / LYRICS</label><h3>가사</h3></div></div>
  {isAdmin&&<div className="lyric-editor"><div className="lyric-editor-heading"><b>가사 한 줄 추가</b><small>영상을 재생하고 해당 가사가 시작되는 순간에 추가하세요.</small></div><div className="lyric-edit-row"><input value={lyricText} onChange={e=>setLyricText(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addLyric()} placeholder="가사 한 줄 입력"/><label className="cheer-toggle"><input type="checkbox" checked={lyricCheer} onChange={e=>setLyricCheer(e.target.checked)}/> 응원 강조</label><button disabled={!vid||!lyricText.trim()} onClick={addLyric}>현재 시간에 추가</button></div></div>}
  {lyrics.length?<div className="lyrics-list" aria-label="노래 가사">{lyrics.map((line,i)=><div className={["lyric-line",activeIndex===i?"playing":"",line.cheer?"cheer-line":"",editingLyricId===line.id?"editing-line":""].filter(Boolean).join(" ")} key={line.id}>{editingLyricId===line.id?<div className="lyric-inline-edit"><input className="lyric-edit-text" value={editLyricText} onChange={e=>setEditLyricText(e.target.value)} aria-label="가사 내용 수정"/><label className="cheer-toggle"><input type="checkbox" checked={editLyricCheer} onChange={e=>setEditLyricCheer(e.target.checked)}/> 응원 강조</label><label className="lyric-time-edit">시작 시간(초)<input type="number" min="0" step="0.01" value={editLyricAt} onChange={e=>setEditLyricAt(e.target.value)}/></label><button className="lyric-save" onClick={()=>saveEdit(line)}>저장</button><button className="lyric-cancel" onClick={cancelEdit}>취소</button></div>:<><button className="lyric-text" onClick={()=>seek(line.at)}>{line.text}</button>{line.cheer&&<span className="cheer-tag">응원 구간</span>}{isAdmin&&<><button className="lyric-edit" aria-label="가사 수정" onClick={()=>startEdit(line)}>수정</button><button className="lyric-remove" aria-label="가사 삭제" onClick={()=>{if(window.confirm("이 가사 한 줄을 삭제할까요?"))update({lyrics:lyrics.filter(x=>x.id!==line.id)})}}>×</button></>}</>}</div>)}</div>:<div className="lyrics-empty">{vid?"아직 등록된 가사가 없어요.":"영상과 가사가 등록되면 여기에 표시돼요."}</div>}</section></div>
