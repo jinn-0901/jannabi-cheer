@@ -782,3 +782,21 @@ header .fanmade{
   position:relative!important;
   z-index:101!important;
 }
+
+
+/* Bilingual synchronized lyric display */
+.lyric-copy{display:flex;flex:1 1 0%;flex-direction:column;align-items:flex-start;min-width:0;gap:1px}
+.lyric-copy .lyric-text{width:100%!important;flex:none!important;color:#d99a52!important;font-weight:750!important;line-height:1.35}
+.lyric-translation{width:100%;color:#f3f0e9;font-size:clamp(14px,1.65vw,18px);font-weight:500;line-height:1.45;overflow-wrap:anywhere}
+.lyric-line.playing .lyric-copy .lyric-text{color:#e8a45a!important}
+.lyric-line.playing .lyric-translation{color:#fff}
+.lyric-line.cheer-line,.lyric-line.cheer-line.playing{position:relative;opacity:1!important;padding:13px 15px!important;background:linear-gradient(100deg,#472b20 0%,#70452a 100%)!important;border-left:5px solid #f0bd69!important;border-radius:6px;box-shadow:0 6px 20px rgba(35,19,10,.24)!important}
+.lyric-line.cheer-line:before{content:"응원";flex:0 0 auto;align-self:stretch;display:flex;align-items:center;padding-right:12px;margin-right:2px;border-right:1px solid rgba(255,225,180,.38);color:#ffd28a;font-size:11px;font-weight:900;letter-spacing:.08em;writing-mode:vertical-rl}
+.lyric-line.cheer-line .lyric-copy .lyric-text,.lyric-line.cheer-line.playing .lyric-copy .lyric-text{color:#ffd18b!important;font-weight:850!important}
+.lyric-line.cheer-line .lyric-translation{color:#fff0dc}
+.lyric-line.cheer-line .cheer-tag{display:none}
+.lyric-line.cheer-line.playing{background:linear-gradient(100deg,#321b13 0%,#59301c 100%)!important;border-left-color:#ffe2a5!important;box-shadow:0 8px 25px rgba(35,19,10,.38)!important}
+.lyric-edit-row-bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+.lyric-edit-row-bilingual>input{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #a5c2d5;background:#f5fafc;color:#102b42;font:12px Manrope}
+.lyric-inline-edit .lyric-edit-translation{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border:1px solid #9bb8ca;border-radius:6px;background:rgba(255,255,255,.75);color:#24445d;font:500 16px/1.4 Manrope,"Apple SD Gothic Neo",sans-serif}
+@media(max-width:650px){.lyric-edit-row-bilingual{grid-template-columns:1fr}.lyric-edit-row-bilingual>input{height:42px}.lyric-line.cheer-line,.lyric-line.cheer-line.playing{padding:11px 10px!important}.lyric-line.cheer-line:before{font-size:10px;padding-right:8px}.lyric-copy .lyric-text{font-size:18px!important}.lyric-translation{font-size:14px}}
