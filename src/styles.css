@@ -143,7 +143,7 @@ header .fanmade{
   max-width:100%!important;
   box-sizing:border-box!important;
   padding:14px 0 22px!important;
-  max-height:620px;
+  max-height:440px;
   overflow-y:auto!important;
   overflow-x:hidden!important;
   scrollbar-width:thin;
@@ -317,7 +317,7 @@ header .fanmade{
 .lyric-line.editing-line .lyric-inline-edit{display:flex!important;flex-direction:column!important}
 
 @media(max-width:650px){
-  .lyrics-list{gap:14px!important;padding:12px 0 20px!important;max-height:560px}
+  .lyrics-list{gap:14px!important;padding:12px 0 20px!important;max-height:380px}
   .lyric-line{gap:8px!important;padding:8px 9px!important}
   .lyric-copy{gap:5px!important}
   .lyric-copy .lyric-text{font-size:18px!important;line-height:1.45!important}
