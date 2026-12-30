@@ -800,3 +800,88 @@ header .fanmade{
 .lyric-edit-row-bilingual>input{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #a5c2d5;background:#f5fafc;color:#102b42;font:12px Manrope}
 .lyric-inline-edit .lyric-edit-translation{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border:1px solid #9bb8ca;border-radius:6px;background:rgba(255,255,255,.75);color:#24445d;font:500 16px/1.4 Manrope,"Apple SD Gothic Neo",sans-serif}
 @media(max-width:650px){.lyric-edit-row-bilingual{grid-template-columns:1fr}.lyric-edit-row-bilingual>input{height:42px}.lyric-line.cheer-line,.lyric-line.cheer-line.playing{padding:11px 10px!important}.lyric-line.cheer-line:before{font-size:10px;padding-right:8px}.lyric-copy .lyric-text{font-size:18px!important}.lyric-translation{font-size:14px}}
+
+
+/* Final palette correction: match the warm concert subtitle and the blue archive */
+.lyric-line,
+.lyric-line.playing{
+  opacity:1!important;
+}
+.lyric-copy .lyric-text,
+.lyric-line.playing .lyric-copy .lyric-text{
+  color:#e58a3a!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.lyric-translation,
+.lyric-line.playing .lyric-translation{
+  color:#fff!important;
+  font-weight:600!important;
+  text-shadow:0 1px 3px rgba(25,48,65,.5);
+}
+.lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  opacity:1!important;
+  padding:13px 15px!important;
+  background:linear-gradient(100deg,#173d59 0%,#285b79 100%)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-left:5px solid #e7b96d!important;
+  border-radius:6px!important;
+  box-shadow:0 5px 16px rgba(20,53,76,.2)!important;
+}
+.lyric-line.cheer-line:before{
+  content:"응원"!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  width:auto!important;
+  min-width:30px!important;
+  height:28px!important;
+  padding:0 8px!important;
+  margin:0 2px 0 0!important;
+  border:1px solid rgba(255,230,190,.55)!important;
+  border-radius:4px!important;
+  color:#ffe0a5!important;
+  background:rgba(255,255,255,.08)!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:0!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+}
+.lyric-line.cheer-line .lyric-copy .lyric-text,
+.lyric-line.cheer-line.playing .lyric-copy .lyric-text{
+  color:#ffe0a5!important;
+  font-weight:850!important;
+}
+.lyric-line.cheer-line .lyric-translation{
+  color:#fff!important;
+}
+.lyric-line.cheer-line .cheer-tag{display:none!important}
+.lyric-line.cheer-line.playing{
+  background:linear-gradient(100deg,#102f47 0%,#1d4967 100%)!important;
+  border-left-color:#ffd58a!important;
+  box-shadow:0 7px 20px rgba(15,42,62,.3)!important;
+}
+@media(max-width:650px){
+  .lyric-line.cheer-line,
+  .lyric-line.cheer-line.playing{
+    gap:9px!important;
+    padding:11px 10px!important;
+  }
+  .lyric-line.cheer-line:before{
+    min-width:28px!important;
+    height:26px!important;
+    padding:0 6px!important;
+    font-size:10px!important;
+  }
+  .lyric-copy .lyric-text{font-size:18px!important}
+  .lyric-translation{font-size:14px!important}
+}
