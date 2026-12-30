@@ -122,957 +122,211 @@ header .fanmade{
 .admin-bar{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:10px 4px;color:#244f72;font-size:11px}.admin-bar button{border:1px solid #6e9ab8;background:transparent;color:#244f72;padding:6px 10px;font-size:10px}.admin-login{min-height:75vh;display:grid;place-items:center;padding:24px}.admin-login form{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;padding:30px;background:#e2eff6;border:1px solid #9bbbd0}.admin-login h1{margin:0 0 12px;font:700 27px 'Gowun Batang';color:#102b42}.admin-login label{font-size:11px;color:#315f7e}.admin-login input{height:42px;padding:0 10px;border:1px solid #9bbbd0;background:#f7fbfd;color:#102b42}.admin-login button{height:42px;border:0;background:#285b83;color:white}.admin-login a{margin-top:8px;text-align:center;color:#315f7e;font-size:11px}.admin-error{font-size:11px;color:#a33}
 
 
-/* Apple Music-style synchronized lyrics */
+
+/* Synchronized lyrics: one natural-height row per timestamp */
 .lyric-editor{padding:16px 18px;margin:0 0 20px;border:1px solid #9bbbd0;background:rgba(240,248,252,.58)}
 .lyric-editor-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .lyric-editor-heading b{font-size:11px;color:#244f72}
 .lyric-editor-heading small{font-size:10px;color:#5f8097}
 .lyric-edit-row{display:flex;align-items:center;gap:12px}
-.lyric-edit-row>input{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid #a5c2d5;background:#f5fafc;color:#102b42;font:12px Manrope}
-.lyric-edit-row>button{height:38px;padding:0 13px;border:0;background:#285b83;color:white;font-size:10px;white-space:nowrap}
+.lyric-edit-row>input{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid #a5c2d5;background:#f5fafc;color:#102b42;font:14px Manrope}
+.lyric-edit-row>button{height:42px;padding:0 14px;border:0;background:#285b83;color:white;font-size:12px;white-space:nowrap}
 .lyric-edit-row>button:disabled{opacity:.4}
-.cheer-toggle{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:10px;color:#315f7e}
+.cheer-toggle{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;color:#315f7e}
 .cheer-toggle input{accent-color:#285b83}
-.lyrics-list{display:flex;flex-direction:column;gap:9px;padding:12px 0 20px;max-height:620px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#83abc7 transparent}
-.lyric-line{display:flex;align-items:center;gap:10px;min-height:43px;padding:7px 12px;border-radius:5px;opacity:.58;transition:background .25s,opacity .25s,transform .25s}
-.lyric-text{flex:1;min-width:0;padding:4px 0;border:0;background:transparent;text-align:left;color:#24445d;font:500 clamp(16px,2vw,21px)/1.5 Manrope,'Apple SD Gothic Neo',sans-serif;cursor:pointer;white-space:normal}
-.lyric-line.playing{opacity:1;background:rgba(255,255,255,.78);transform:scale(1.01);box-shadow:0 3px 14px rgba(36,79,114,.08)}
-.lyric-line.playing .lyric-text{font-weight:800;color:#102b42}
-.lyric-line.cheer-line .lyric-text{color:#285b83;font-weight:800}
-.lyric-line.playing.cheer-line{background:#d4e8f3;border-left:3px solid #285b83}
-.lyric-time{font:9px 'DM Mono';color:#7292a9;white-space:nowrap}
-.cheer-tag{padding:3px 6px;border-radius:3px;background:#285b83;color:white;font-size:8px;letter-spacing:.04em;white-space:nowrap}
-.lyric-remove{border:0;background:transparent;color:#7896aa;font-size:19px;cursor:pointer}
-.lyrics-empty{padding:28px 16px;text-align:center;color:#6c8ba2;font-size:11px;border-top:1px solid #a5c1d3}
-@media(max-width:650px){
- .lyric-edit-row{flex-wrap:wrap}
- .lyric-edit-row>input{flex-basis:100%}
- .lyric-edit-row>button{flex:1}
- .lyrics-list{max-height:520px;gap:7px}
- .lyric-text{font-size:16px}
- .lyric-line{padding:7px 8px}
-}
-
-
-/* Make cheer lyrics unmistakable */
-.lyric-line.cheer-line{
-  opacity:1;
-  padding:13px 15px;
-  min-height:58px;
-  background:linear-gradient(100deg,#244f72 0%,#326b91 100%);
-  border-left:5px solid #e7c879;
-  border-radius:6px;
-  box-shadow:0 5px 16px rgba(16,43,66,.18);
-}
-.lyric-line.cheer-line .lyric-text{
-  color:#fff;
-  font-weight:800;
-  font-size:clamp(18px,2.25vw,23px);
-  letter-spacing:-.025em;
-}
-.lyric-line.cheer-line .cheer-tag{
-  padding:5px 9px;
-  border:1px solid rgba(255,255,255,.55);
-  border-radius:3px;
-  background:#f0d58e;
-  color:#183c59;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.06em;
-}
-.lyric-line.playing.cheer-line{
-  background:linear-gradient(100deg,#173b59 0%,#285b83 100%);
-  border-left-color:#ffe29a;
-  box-shadow:0 7px 22px rgba(16,43,66,.26);
-  transform:scale(1.015);
-}
-.lyric-line.playing.cheer-line .lyric-text{color:#fff}
-.lyric-line.cheer-line .lyric-remove{color:rgba(255,255,255,.8)}
-@media(max-width:650px){
- .lyric-line.cheer-line{padding:11px 10px;min-height:54px}
- .lyric-line.cheer-line .lyric-text{font-size:17px}
- .lyric-line.cheer-line .cheer-tag{padding:4px 7px;font-size:8px}
-}
-
-
-/* Lyrics list scrolls vertically only, like the song index */
 .lyrics-list{
-  overflow-y:auto;
-  overflow-x:hidden;
-  touch-action:pan-y;
-  overscroll-behavior-x:contain;
-}
-.lyric-line,
-.lyric-line.playing,
-.lyric-line.playing.cheer-line{
-  transform:none;
-  max-width:100%;
-  min-width:0;
-}
-.lyric-text{
-  overflow-wrap:anywhere;
-}
-
-
-/* Keep cheer emphasis equally strong, whether the lyric is active or not */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  opacity:1!important;
-  background:linear-gradient(100deg,#173b59 0%,#285b83 100%)!important;
-  border-left:5px solid #ffe29a!important;
-  border-radius:6px;
-  box-shadow:0 6px 20px rgba(16,43,66,.24)!important;
-}
-.lyric-line.cheer-line .lyric-text,
-.lyric-line.cheer-line.playing .lyric-text{
-  color:#fff!important;
-  font-weight:800!important;
-  font-size:clamp(18px,2.25vw,23px);
-}
-.lyric-line.cheer-line .cheer-tag{
-  background:#ffe29a!important;
-  color:#173b59!important;
-  border:1px solid rgba(255,255,255,.75);
-  font-weight:800;
-}
-.lyric-line.cheer-line .lyric-remove{color:rgba(255,255,255,.9)!important}
-@media(max-width:650px){
-  .lyric-line.cheer-line,
-  .lyric-line.cheer-line.playing{padding:11px 10px;min-height:54px}
-  .lyric-line.cheer-line .lyric-text,
-  .lyric-line.cheer-line.playing .lyric-text{font-size:17px}
-}
-
-
-/* Subtle cheer marker: keep it visually separate from the active lyric */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  opacity:.78!important;
-  padding:7px 12px;
-  min-height:43px;
-  background:rgba(191,219,234,.28)!important;
-  border-left:2px solid #8eafc4!important;
-  border-radius:5px;
-  box-shadow:none!important;
-}
-.lyric-line.cheer-line .lyric-text,
-.lyric-line.cheer-line.playing .lyric-text{
-  color:#315f7e!important;
-  font-weight:600!important;
-  font-size:clamp(16px,2vw,21px);
-  letter-spacing:normal;
-}
-.lyric-line.cheer-line .cheer-tag{
-  padding:3px 6px;
-  border:1px solid #d6c28b!important;
-  border-radius:3px;
-  background:#f3e8c8!important;
-  color:#6c5828!important;
-  font-size:8px;
-  font-weight:600;
-  letter-spacing:0;
-}
-.lyric-line.cheer-line .lyric-remove{color:#7896aa!important}
-/* When the line is actually playing, the active-lyric style takes priority */
-.lyric-line.playing.cheer-line{
-  opacity:1!important;
-  background:rgba(255,255,255,.78)!important;
-  border-left:3px solid #285b83!important;
-  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
-}
-.lyric-line.playing.cheer-line .lyric-text{
-  color:#102b42!important;
-  font-weight:800!important;
-}
-@media(max-width:650px){
-  .lyric-line.cheer-line,
-  .lyric-line.cheer-line.playing{padding:7px 8px;min-height:43px}
-  .lyric-line.cheer-line .lyric-text,
-  .lyric-line.cheer-line.playing .lyric-text{font-size:16px}
-}
-
-
-/* Refined cheer groups: stronger type, one badge per consecutive group */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  opacity:.9!important;
-  background:rgba(185,216,234,.48)!important;
-  border-left:3px solid #5d8eae!important;
-  border-radius:5px;
-}
-.lyric-line.cheer-line .lyric-text,
-.lyric-line.cheer-line.playing .lyric-text{
-  color:#173f5d!important;
-  font-weight:750!important;
-}
-.lyric-line.cheer-line .cheer-tag{
-  padding:5px 10px;
-  background:#e8d39b!important;
-  border:1px solid #c6aa65!important;
-  color:#284b64!important;
-  font-size:9px;
-  font-weight:800;
-  border-radius:4px;
-}
-/* Join adjacent cheer lines into a single visual block */
-.lyric-line.cheer-line + .lyric-line.cheer-line{
-  margin-top:-9px;
-  border-top-left-radius:0;
-  border-top-right-radius:0;
-  border-left:3px solid #5d8eae!important;
-}
-.lyric-line.cheer-line:has(+ .lyric-line.cheer-line){
-  border-bottom-left-radius:0;
-  border-bottom-right-radius:0;
-}
-/* Only the first line in a consecutive cheer group carries the badge */
-.lyric-line.cheer-line + .lyric-line.cheer-line .cheer-tag{
-  visibility:hidden;
-}
-.lyric-line.playing.cheer-line{
-  background:rgba(255,255,255,.84)!important;
-  border-left:3px solid #285b83!important;
-  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
-}
-.lyric-line.playing.cheer-line .lyric-text{
-  color:#102b42!important;
-  font-weight:800!important;
-}
-@media(max-width:650px){
-  .lyric-line.cheer-line .cheer-tag{padding:4px 8px;font-size:8px}
-}
-
-
-/* Cheer annotations should not resemble the currently playing lyric */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  opacity:1!important;
-  background:rgba(190,218,234,.2)!important;
-  border-left:2px dashed #86a9bf!important;
-  border-radius:0;
-  box-shadow:none!important;
-}
-.lyric-line.cheer-line .lyric-text,
-.lyric-line.cheer-line.playing .lyric-text{
-  color:#315c78!important;
-  font-weight:700!important;
-}
-.lyric-line.cheer-line .cheer-tag{
-  background:#f2e7c9!important;
-  border:1px solid #cbb77f!important;
-  color:#66552e!important;
-  font-weight:700;
-}
-.lyric-line.cheer-line + .lyric-line.cheer-line{
-  border-top:1px solid rgba(134,169,191,.25);
-  border-top-left-radius:0;
-  border-top-right-radius:0;
-}
-.lyric-line.cheer-line:has(+ .lyric-line.cheer-line){
-  border-bottom-left-radius:0;
-  border-bottom-right-radius:0;
-}
-.lyric-line.playing.cheer-line{
-  background:rgba(255,255,255,.82)!important;
-  border-left:3px solid #285b83!important;
-  border-radius:5px;
-  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
-}
-.lyric-line.playing.cheer-line .lyric-text{
-  color:#102b42!important;
-  font-weight:800!important;
-}
-
-
-/* Larger lyric typography; cheer marking stays neutral and non-active */
-.lyric-text{
-  font-size:clamp(19px,2.35vw,25px)!important;
-}
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  border-left:0!important;
-  background:rgba(190,218,234,.2)!important;
-  box-shadow:none!important;
-}
-.lyric-line.cheer-line .lyric-text{
-  color:#24445d!important;
-  font-weight:700!important;
-  font-size:clamp(19px,2.35vw,25px)!important;
-}
-.lyric-line.cheer-line .cheer-tag{
-  padding:7px 12px!important;
-  font-size:11px!important;
-  line-height:1.25;
-  font-weight:800!important;
-  border-radius:5px;
-  background:#f2e7c9!important;
-  border:1px solid #cbb77f!important;
-  color:#66552e!important;
-}
-.lyric-line.playing.cheer-line{
-  background:rgba(255,255,255,.82)!important;
-  border-left:0!important;
-  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
-}
-.lyric-line.playing.cheer-line .lyric-text{
-  color:#102b42!important;
-  font-weight:800!important;
-}
-@media(max-width:650px){
-  .lyric-text,
-  .lyric-line.cheer-line .lyric-text,
-  .lyric-line.cheer-line.playing .lyric-text{
-    font-size:18px!important;
-  }
-  .lyric-line.cheer-line .cheer-tag{
-    padding:6px 10px!important;
-    font-size:10px!important;
-  }
-}
-
-
-/* Final cheer-group distinction: no left rail, vivid warm text */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line + .lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  border-left:0!important;
-}
-.lyric-line.cheer-line .lyric-text{
-  color:#a45d18!important;
-  font-weight:750!important;
-}
-.lyric-line.cheer-line.playing .lyric-text{
-  color:#a45d18!important;
-}
-
-
-/* Remove the tinted background from cheer-marked lyric rows */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line + .lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  background:transparent!important;
-}
-
-
-/* Give lyric text the full available row width and wrap only at natural word boundaries */
-.lyric-line{
-  width:100%;
-  min-width:0;
-  gap:8px;
-}
-.lyric-line .lyric-text{
-  display:block;
-  flex:1 1 0%;
-  width:100%;
-  min-width:0;
-  white-space:normal;
-  overflow-wrap:break-word;
-  word-break:normal;
-  text-align:left;
-}
-.lyric-line .cheer-tag,
-.lyric-line .lyric-remove{
-  flex:0 0 auto;
-}
-@media(max-width:650px){
-  .lyric-line{gap:6px}
-  .lyric-line .lyric-text{min-width:0}
-}
-
-
-/* Final lyric layout polish: remove the seam between consecutive cheer lines */
-.lyric-line.cheer-line + .lyric-line.cheer-line{
-  border-top:0!important;
-  margin-top:-9px;
-}
-
-/* A hidden group badge must not reserve horizontal space */
-.lyric-line.cheer-line + .lyric-line.cheer-line .cheer-tag{
-  display:none!important;
-}
-
-/* Let lyric text use the full row width beside only the visible controls */
-.lyric-line{
-  display:flex;
-  width:100%;
-  min-width:0;
-  align-items:center;
-  gap:8px;
-}
-.lyric-line .lyric-text{
-  flex:1 1 0!important;
-  width:0!important;
-  max-width:none!important;
-  min-width:0!important;
-  overflow-wrap:break-word;
-  word-break:normal;
-}
-.lyric-line .cheer-tag,
-.lyric-line .lyric-remove{
-  flex:0 0 auto;
-}
-
-
-/* Admin inline lyric editing */
-.lyric-edit{
-  flex:0 0 auto;
-  padding:5px 9px;
-  border:1px solid rgba(92,126,149,.35);
-  border-radius:5px;
-  background:rgba(255,255,255,.42);
-  color:#45677f;
-  font:600 12px/1.2 Manrope, "Apple SD Gothic Neo", sans-serif;
-  cursor:pointer;
-}
-.lyric-inline-edit{
-  display:flex;
-  flex:1 1 100%;
-  min-width:0;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
-  padding:9px 0;
-}
-.lyric-inline-edit .lyric-edit-text{
-  flex:1 1 100%;
-  min-width:0;
-  padding:10px 12px;
-  border:1px solid #9bb8ca;
-  border-radius:6px;
-  background:rgba(255,255,255,.75);
-  color:#24445d;
-  font:500 16px/1.4 Manrope, "Apple SD Gothic Neo", sans-serif;
-}
-.lyric-time-edit{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#58778e;
-  font-size:11px;
-}
-.lyric-time-edit input{
-  width:92px;
-  padding:7px 8px;
-  border:1px solid #a8c0d0;
-  border-radius:5px;
-  background:rgba(255,255,255,.8);
-  color:#24445d;
-}
-.lyric-inline-edit .cheer-toggle{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  color:#58778e;
-  font-size:12px;
-}
-.lyric-save,.lyric-cancel{
-  padding:8px 13px;
-  border:1px solid #789bb3;
-  border-radius:5px;
-  cursor:pointer;
-  font-size:12px;
-}
-.lyric-save{background:#315f7e;color:#fff}
-.lyric-cancel{background:rgba(255,255,255,.65);color:#45677f}
-@media(max-width:650px){
-  .lyric-inline-edit{gap:8px}
-  .lyric-inline-edit .lyric-edit-text{font-size:16px}
-  .lyric-time-edit{flex:1 1 100%}
-}
-
-
-/* Ensure admin edit controls inherit the archive's typography and layout */
-.lyric-line .lyric-inline-edit{
-  box-sizing:border-box;
-  width:100%;
-  max-width:100%;
-}
-.lyric-line .lyric-inline-edit input,
-.lyric-line .lyric-inline-edit button,
-.lyric-line .lyric-inline-edit label{
-  font-family:Manrope,"Apple SD Gothic Neo",sans-serif;
-}
-.lyric-line .lyric-inline-edit .lyric-edit-text{
-  box-sizing:border-box;
-  display:block;
-  width:100%;
-  flex:1 1 100%;
-  height:auto;
-  line-height:1.5;
-}
-.lyric-line .lyric-inline-edit .lyric-time-edit input{
-  box-sizing:border-box;
-  height:36px;
-}
-.lyric-line .lyric-inline-edit .lyric-save,
-.lyric-line .lyric-inline-edit .lyric-cancel{
-  min-height:36px;
-  font-weight:700;
-}
-
-
-/* Stable layout for the admin lyric editor */
-.lyric-line:has(> .lyric-inline-edit){
-  display:block!important;
-  height:auto!important;
-  min-height:0!important;
-  padding:14px!important;
-  overflow:visible!important;
-  opacity:1!important;
-  background:rgba(255,255,255,.78)!important;
-  border:1px solid #a9c3d3!important;
-  border-radius:8px!important;
-  box-shadow:0 2px 10px rgba(36,79,114,.06)!important;
-}
-.lyric-line:has(> .lyric-inline-edit).cheer-line{
-  background:rgba(255,255,255,.78)!important;
-}
-.lyric-inline-edit{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center!important;
-  width:100%!important;
-  min-width:0!important;
-  gap:12px!important;
-  padding:0!important;
-}
-.lyric-inline-edit .lyric-edit-text{
-  grid-column:1/-1;
-  display:block!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:48px!important;
-  height:auto!important;
-  box-sizing:border-box!important;
-  padding:11px 13px!important;
-  line-height:1.5!important;
-  font-size:16px!important;
-}
-.lyric-inline-edit>.cheer-toggle{
-  grid-column:1/-1;
-  min-height:28px;
-}
-.lyric-inline-edit .lyric-time-edit{
-  grid-column:1/-1;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  min-width:0;
-  font-size:13px;
-}
-.lyric-inline-edit .lyric-time-edit input{
-  width:150px!important;
-  max-width:100%;
-  height:42px!important;
-  font-size:16px!important;
-}
-.lyric-inline-edit .lyric-save,
-.lyric-inline-edit .lyric-cancel{
-  min-width:82px;
-  min-height:42px!important;
-  padding:9px 16px!important;
-  font-size:14px!important;
-  font-weight:700!important;
-}
-@media(max-width:650px){
-  .lyric-line:has(> .lyric-inline-edit){padding:12px!important}
-  .lyric-inline-edit{grid-template-columns:1fr 1fr;gap:9px!important}
-  .lyric-inline-edit .lyric-time-edit{grid-column:1/-1}
-  .lyric-inline-edit .lyric-time-edit input{width:100%!important;max-width:180px}
-  .lyric-inline-edit .lyric-save,
-  .lyric-inline-edit .lyric-cancel{width:100%}
-}
-
-
-/* Explicit editing state: avoid relying on :has() in mobile browsers */
-.lyric-line.editing-line,
-.lyric-line.editing-line.playing,
-.lyric-line.editing-line.cheer-line{
-  display:block!important;
-  position:relative!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  padding:14px!important;
-  margin:8px 0!important;
-  overflow:visible!important;
-  opacity:1!important;
-  transform:none!important;
-  background:rgba(255,255,255,.82)!important;
-  border:1px solid #9bbbd0!important;
-  border-radius:8px!important;
-  box-shadow:0 2px 12px rgba(36,79,114,.08)!important;
-}
-.lyric-line.editing-line .lyric-inline-edit{
   display:flex!important;
   flex-direction:column!important;
   align-items:stretch!important;
-  width:100%!important;
-  min-width:0!important;
   gap:12px!important;
-  padding:0!important;
-}
-.lyric-line.editing-line .lyric-edit-text{
-  display:block!important;
-  flex:none!important;
   width:100%!important;
-  min-width:0!important;
-  min-height:52px!important;
-  height:auto!important;
-  box-sizing:border-box!important;
-  font-size:16px!important;
-}
-.lyric-line.editing-line .lyric-time-edit{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  width:100%!important;
-  gap:8px!important;
-}
-.lyric-line.editing-line .lyric-time-edit input{
-  width:150px!important;
   max-width:100%!important;
-  min-height:42px!important;
-  font-size:16px!important;
-}
-.lyric-line.editing-line .lyric-save,
-.lyric-line.editing-line .lyric-cancel{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  min-height:46px!important;
-  margin:0!important;
   box-sizing:border-box!important;
-  font-size:15px!important;
-}
-@media(max-width:650px){
-  .lyric-line.editing-line{padding:12px!important}
-  .lyric-line.editing-line .lyric-inline-edit{gap:10px!important}
-  .lyric-line.editing-line .lyric-time-edit input{width:100%!important;max-width:180px!important}
-}
-
-
-/* Keep the active edit card above neighboring lyric rows */
-.lyrics-list{
-  position:relative!important;
-  isolation:isolate!important;
+  padding:14px 0 22px!important;
+  max-height:620px;
   overflow-y:auto!important;
   overflow-x:hidden!important;
-}
-.lyric-line.editing-line{
-  position:relative!important;
-  z-index:100!important;
-  isolation:isolate!important;
-  flex:0 0 auto!important;
-  align-self:stretch!important;
-  height:auto!important;
-  min-height:0!important;
-  margin-top:12px!important;
-  margin-bottom:12px!important;
-  overflow:visible!important;
-}
-.lyric-line.editing-line + .lyric-line{
-  position:relative;
-  z-index:0;
-}
-.lyric-line.editing-line .lyric-inline-edit{
-  position:relative!important;
-  z-index:101!important;
-}
-
-
-/* Bilingual synchronized lyric display */
-.lyric-copy{display:flex;flex:1 1 0%;flex-direction:column;align-items:flex-start;min-width:0;gap:1px}
-.lyric-copy .lyric-text{width:100%!important;flex:none!important;color:#d99a52!important;font-weight:750!important;line-height:1.35}
-.lyric-translation{width:100%;color:#f3f0e9;font-size:clamp(14px,1.65vw,18px);font-weight:500;line-height:1.45;overflow-wrap:anywhere}
-.lyric-line.playing .lyric-copy .lyric-text{color:#e8a45a!important}
-.lyric-line.playing .lyric-translation{color:#fff}
-.lyric-line.cheer-line,.lyric-line.cheer-line.playing{position:relative;opacity:1!important;padding:13px 15px!important;background:linear-gradient(100deg,#472b20 0%,#70452a 100%)!important;border-left:5px solid #f0bd69!important;border-radius:6px;box-shadow:0 6px 20px rgba(35,19,10,.24)!important}
-.lyric-line.cheer-line:before{content:"응원";flex:0 0 auto;align-self:stretch;display:flex;align-items:center;padding-right:12px;margin-right:2px;border-right:1px solid rgba(255,225,180,.38);color:#ffd28a;font-size:11px;font-weight:900;letter-spacing:.08em;writing-mode:vertical-rl}
-.lyric-line.cheer-line .lyric-copy .lyric-text,.lyric-line.cheer-line.playing .lyric-copy .lyric-text{color:#ffd18b!important;font-weight:850!important}
-.lyric-line.cheer-line .lyric-translation{color:#fff0dc}
-.lyric-line.cheer-line .cheer-tag{display:none}
-.lyric-line.cheer-line.playing{background:linear-gradient(100deg,#321b13 0%,#59301c 100%)!important;border-left-color:#ffe2a5!important;box-shadow:0 8px 25px rgba(35,19,10,.38)!important}
-.lyric-edit-row-bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
-.lyric-edit-row-bilingual>input{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #a5c2d5;background:#f5fafc;color:#102b42;font:12px Manrope}
-.lyric-inline-edit .lyric-edit-translation{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border:1px solid #9bb8ca;border-radius:6px;background:rgba(255,255,255,.75);color:#24445d;font:500 16px/1.4 Manrope,"Apple SD Gothic Neo",sans-serif}
-@media(max-width:650px){.lyric-edit-row-bilingual{grid-template-columns:1fr}.lyric-edit-row-bilingual>input{height:42px}.lyric-line.cheer-line,.lyric-line.cheer-line.playing{padding:11px 10px!important}.lyric-line.cheer-line:before{font-size:10px;padding-right:8px}.lyric-copy .lyric-text{font-size:18px!important}.lyric-translation{font-size:14px}}
-
-
-/* Final palette correction: match the warm concert subtitle and the blue archive */
-.lyric-line,
-.lyric-line.playing{
-  opacity:1!important;
-}
-.lyric-copy .lyric-text,
-.lyric-line.playing .lyric-copy .lyric-text{
-  color:#e58a3a!important;
-  font-weight:800!important;
-  text-shadow:none!important;
-}
-.lyric-translation,
-.lyric-line.playing .lyric-translation{
-  color:#fff!important;
-  font-weight:600!important;
-  text-shadow:0 1px 3px rgba(25,48,65,.5);
-}
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  display:flex!important;
-  align-items:center!important;
-  gap:12px!important;
-  opacity:1!important;
-  padding:13px 15px!important;
-  background:linear-gradient(100deg,#173d59 0%,#285b79 100%)!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  border-left:5px solid #e7b96d!important;
-  border-radius:6px!important;
-  box-shadow:0 5px 16px rgba(20,53,76,.2)!important;
-}
-.lyric-line.cheer-line:before{
-  content:"응원"!important;
-  display:inline-flex!important;
-  flex:0 0 auto!important;
-  align-items:center!important;
-  justify-content:center!important;
-  align-self:center!important;
-  width:auto!important;
-  min-width:30px!important;
-  height:28px!important;
-  padding:0 8px!important;
-  margin:0 2px 0 0!important;
-  border:1px solid rgba(255,230,190,.55)!important;
-  border-radius:4px!important;
-  color:#ffe0a5!important;
-  background:rgba(255,255,255,.08)!important;
-  font-size:11px!important;
-  font-weight:800!important;
-  letter-spacing:0!important;
-  line-height:1!important;
-  white-space:nowrap!important;
-  writing-mode:horizontal-tb!important;
-  text-orientation:mixed!important;
-}
-.lyric-line.cheer-line .lyric-copy .lyric-text,
-.lyric-line.cheer-line.playing .lyric-copy .lyric-text{
-  color:#ffe0a5!important;
-  font-weight:850!important;
-}
-.lyric-line.cheer-line .lyric-translation{
-  color:#fff!important;
-}
-.lyric-line.cheer-line .cheer-tag{display:none!important}
-.lyric-line.cheer-line.playing{
-  background:linear-gradient(100deg,#102f47 0%,#1d4967 100%)!important;
-  border-left-color:#ffd58a!important;
-  box-shadow:0 7px 20px rgba(15,42,62,.3)!important;
-}
-@media(max-width:650px){
-  .lyric-line.cheer-line,
-  .lyric-line.cheer-line.playing{
-    gap:9px!important;
-    padding:11px 10px!important;
-  }
-  .lyric-line.cheer-line:before{
-    min-width:28px!important;
-    height:26px!important;
-    padding:0 6px!important;
-    font-size:10px!important;
-  }
-  .lyric-copy .lyric-text{font-size:18px!important}
-  .lyric-translation{font-size:14px!important}
-}
-
-
-/* Requested final lyric palette and consistent active state */
-.lyric-copy .lyric-text,
-.lyric-line.playing .lyric-copy .lyric-text{
-  color:#FBD601!important;
-  font-weight:800!important;
-}
-.lyric-translation,
-.lyric-line.playing .lyric-translation{
-  color:#fff!important;
-}
-
-/* Cheer lyrics: contrasting blue text, transparent row, compact vertical marker */
-.lyric-line.cheer-line,
-.lyric-line.cheer-line.playing{
-  opacity:1!important;
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  padding:7px 12px!important;
-  margin:0!important;
-  transform:none!important;
-}
-.lyric-line.cheer-line .lyric-copy .lyric-text{
-  color:#285b83!important;
-  font-weight:850!important;
-}
-.lyric-line.cheer-line .lyric-translation{
-  color:#496b83!important;
-}
-.lyric-line.cheer-line:before{
-  content:"응원"!important;
-  display:inline-flex!important;
-  flex:0 0 16px!important;
-  align-items:center!important;
-  justify-content:center!important;
-  align-self:center!important;
-  width:16px!important;
-  min-width:16px!important;
-  height:auto!important;
-  padding:0!important;
-  margin:0 3px 0 0!important;
-  border:0!important;
-  border-right:1px solid rgba(40,91,131,.35)!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:#285b83!important;
-  font-size:9px!important;
-  font-weight:800!important;
-  line-height:1.15!important;
-  letter-spacing:0!important;
-  white-space:normal!important;
-  writing-mode:vertical-rl!important;
-  text-orientation:upright!important;
-}
-.lyric-line.cheer-line + .lyric-line.cheer-line:before{
-  visibility:hidden!important;
-}
-.lyric-line.cheer-line + .lyric-line.cheer-line{
-  margin-top:0!important;
-  border:0!important;
-  border-radius:0!important;
-}
-
-/* Active cheer row uses exactly the same white highlight as a normal lyric */
-.lyric-line.playing.cheer-line{
-  opacity:1!important;
-  background:rgba(255,255,255,.78)!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:5px!important;
-  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
-  transform:none!important;
-}
-.lyric-line.playing.cheer-line .lyric-copy .lyric-text{
-  color:#285b83!important;
-  font-weight:850!important;
-}
-.lyric-line.playing.cheer-line .lyric-translation{
-  color:#496b83!important;
-}
-.lyric-line.cheer-line .lyric-remove{color:#7896aa!important}
-@media(max-width:650px){
-  .lyric-line.cheer-line,
-  .lyric-line.cheer-line.playing{padding:7px 8px!important}
-  .lyric-line.cheer-line:before{
-    flex-basis:14px!important;
-    width:14px!important;
-    min-width:14px!important;
-    font-size:8px!important;
-  }
-}
-
-
-/* Warmer orange-gold for standard lyrics */
-.lyric-copy .lyric-text,
-.lyric-line.playing .lyric-copy .lyric-text{
-  color:#F2A23A!important;
-}
-
-
-/* Improve lyric rhythm, wrapping and active-row sizing */
-.lyrics-list{
-  gap:18px!important;
-  padding:18px 0 26px!important;
+  scrollbar-width:thin;
+  scrollbar-color:#83abc7 transparent;
 }
 .lyric-line{
+  position:relative!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
   align-items:flex-start!important;
-  box-sizing:border-box!important;
+  gap:10px!important;
   width:100%!important;
   max-width:100%!important;
   min-width:0!important;
-  height:auto!important;
   min-height:0!important;
-  padding:9px 12px!important;
+  height:auto!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:5px!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  transform:none!important;
+  transition:background .2s ease,box-shadow .2s ease;
 }
 .lyric-copy{
   display:flex!important;
-  flex:1 1 0%!important;
-  width:0!important;
-  max-width:100%!important;
-  min-width:0!important;
+  flex:1 1 auto!important;
   flex-direction:column!important;
   align-items:stretch!important;
   gap:5px!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
   box-sizing:border-box!important;
 }
 .lyric-copy .lyric-text{
   display:block!important;
   flex:none!important;
   width:100%!important;
-  max-width:100%!important;
   min-width:0!important;
+  max-width:100%!important;
   height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#F2A23A!important;
+  text-align:left!important;
   white-space:normal!important;
   overflow-wrap:anywhere!important;
   word-break:normal!important;
-  box-sizing:border-box!important;
-  padding:0!important;
-  line-height:1.42!important;
+  font:800 clamp(18px,2.2vw,24px)/1.42 Manrope,"Apple SD Gothic Neo",sans-serif!important;
+  cursor:pointer;
 }
 .lyric-translation{
   display:block!important;
   width:100%!important;
-  max-width:100%!important;
   min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  color:#fff!important;
+  font:500 clamp(14px,1.65vw,18px)/1.5 Manrope,"Apple SD Gothic Neo",sans-serif!important;
   white-space:normal!important;
   overflow-wrap:anywhere!important;
   word-break:keep-all!important;
-  box-sizing:border-box!important;
-  line-height:1.5!important;
-  margin:0!important;
+  text-shadow:0 1px 3px rgba(25,48,65,.38);
 }
-.lyric-line.playing,
-.lyric-line.playing.cheer-line{
+.lyric-line.playing{
   align-items:flex-start!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
-  padding:13px 14px!important;
-  box-sizing:border-box!important;
+  padding:12px 14px!important;
+  background:rgba(255,255,255,.82)!important;
+  background-image:none!important;
+  border-radius:7px!important;
+  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
 }
-.lyric-line.playing .lyric-copy{
-  min-height:0!important;
-  height:auto!important;
-}
-.lyric-line .lyric-edit,
-.lyric-line .lyric-remove{
-  flex:0 0 auto!important;
-  align-self:center!important;
-}
+.lyric-line.playing .lyric-copy .lyric-text{color:#F2A23A!important}
+.lyric-line.playing .lyric-translation{color:#fff!important}
+
+/* Cheer rows stay transparent; only their lyric text changes color */
 .lyric-line.cheer-line{
-  align-items:flex-start!important;
+  gap:9px!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
 }
+.lyric-line.cheer-line .lyric-copy .lyric-text{
+  color:#285b83!important;
+  font-weight:850!important;
+}
+.lyric-line.cheer-line .lyric-translation{color:#496b83!important}
 .lyric-line.cheer-line:before{
-  align-self:flex-start!important;
-  margin-top:4px!important;
+  content:"응원";
+  display:inline-flex;
+  flex:0 0 14px;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  width:14px;
+  min-width:14px;
+  margin:4px 2px 0 0;
+  padding:0;
+  border:0;
+  border-right:1px solid rgba(40,91,131,.35);
+  border-radius:0;
+  background:transparent;
+  color:#285b83;
+  font-size:8px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:0;
+  white-space:normal;
+  writing-mode:vertical-rl;
+  text-orientation:upright;
 }
+.lyric-line.cheer-line + .lyric-line.cheer-line:before{visibility:hidden}
+.lyric-line.playing.cheer-line{
+  background:rgba(255,255,255,.82)!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:7px!important;
+  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
+}
+.lyric-line.playing.cheer-line .lyric-copy .lyric-text{color:#285b83!important}
+.lyric-line.playing.cheer-line .lyric-translation{color:#496b83!important}
+.lyric-time{font:9px "DM Mono";color:#7292a9;white-space:nowrap}
+.cheer-tag{display:none!important}
+.lyric-remove{flex:0 0 auto;border:0;background:transparent;color:#7896aa;font-size:19px;cursor:pointer}
+.lyric-edit{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(92,126,149,.35);border-radius:5px;background:rgba(255,255,255,.42);color:#45677f;font:600 12px/1.2 Manrope,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+.lyrics-empty{padding:28px 16px;text-align:center;color:#6c8ba2;font-size:11px;border-top:1px solid #a5c1d3}
+
+/* Bilingual add/edit fields */
+.lyric-edit-row-bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:10px}
+.lyric-edit-row-bilingual>input{box-sizing:border-box;width:100%;min-width:0;height:42px;padding:0 10px;border:1px solid #a5c2d5;background:#f5fafc;color:#102b42;font:14px Manrope}
+.lyric-inline-edit{
+  display:flex!important;
+  flex:1 1 100%!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.lyric-inline-edit input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #9bb8ca;border-radius:6px;background:rgba(255,255,255,.75);color:#24445d;font:500 16px/1.4 Manrope,"Apple SD Gothic Neo",sans-serif}
+.lyric-inline-edit .lyric-time-edit{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#58778e;font-size:12px}
+.lyric-inline-edit .lyric-time-edit input{width:150px;min-height:42px}
+.lyric-save,.lyric-cancel{min-height:42px;padding:8px 13px;border:1px solid #789bb3;border-radius:5px;cursor:pointer;font-size:13px}
+.lyric-save{background:#315f7e;color:#fff}
+.lyric-cancel{background:rgba(255,255,255,.65);color:#45677f}
+.lyric-line.editing-line{
+  display:block!important;
+  position:relative!important;
+  z-index:2!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:14px!important;
+  overflow:visible!important;
+  background:rgba(255,255,255,.82)!important;
+  border:1px solid #9bbbd0!important;
+  border-radius:8px!important;
+  box-shadow:0 2px 12px rgba(36,79,114,.08)!important;
+}
+.lyric-line.editing-line .lyric-inline-edit{display:flex!important;flex-direction:column!important}
+
 @media(max-width:650px){
-  .lyrics-list{gap:19px!important;padding:16px 0 24px!important}
-  .lyric-line{padding:8px 9px!important}
+  .lyrics-list{gap:14px!important;padding:12px 0 20px!important;max-height:560px}
+  .lyric-line{gap:8px!important;padding:8px 9px!important}
   .lyric-copy{gap:5px!important}
-  .lyric-copy .lyric-text{font-size:18px!important;line-height:1.42!important}
+  .lyric-copy .lyric-text{font-size:18px!important;line-height:1.45!important}
   .lyric-translation{font-size:15px!important;line-height:1.5!important}
-  .lyric-line.playing,
-  .lyric-line.playing.cheer-line{padding:12px 11px!important}
+  .lyric-line.playing,.lyric-line.playing.cheer-line{padding:12px 11px!important}
+  .lyric-line.cheer-line:before{flex-basis:13px;width:13px;min-width:13px;font-size:8px}
+  .lyric-edit-row{flex-wrap:wrap}
+  .lyric-edit-row>input{flex-basis:100%}
+  .lyric-edit-row>button{flex:1}
+  .lyric-edit-row-bilingual{grid-template-columns:1fr}
+  .lyric-edit-row-bilingual>input{height:44px}
 }
