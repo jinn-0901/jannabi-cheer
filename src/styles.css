@@ -332,15 +332,37 @@ header .fanmade{
 }
 
 
-/* Improve white translation legibility without changing its white color */
+/* Lyric typography: crisp filled text with a defined outline, never a shadow */
+.lyric-copy .lyric-text,
+.lyric-line.playing .lyric-copy .lyric-text,
+.lyric-line.cheer-line .lyric-copy .lyric-text,
+.lyric-line.playing.cheer-line .lyric-copy .lyric-text,
 .lyric-translation,
 .lyric-line.playing .lyric-translation,
 .lyric-line.cheer-line .lyric-translation,
 .lyric-line.playing.cheer-line .lyric-translation{
+  font-family:Arial,"Apple SD Gothic Neo",sans-serif!important;
+  text-shadow:none!important;
+  -webkit-text-shadow:none!important;
+  paint-order:stroke fill;
+}
+.lyric-copy .lyric-text,
+.lyric-line.playing .lyric-copy .lyric-text{
+  color:#F2A23A!important;
+  -webkit-text-stroke:.85px rgba(45,31,25,.92)!important;
+}
+.lyric-translation,
+.lyric-line.playing .lyric-translation{
   color:#fff!important;
-  -webkit-text-stroke:.35px rgba(30,58,78,.72);
-  text-shadow:
-    0 1px 2px rgba(20,43,61,.9),
-    0 0 4px rgba(20,43,61,.72),
-    0 2px 5px rgba(20,43,61,.45)!important;
+  -webkit-text-stroke:.8px rgba(38,34,34,.94)!important;
+}
+.lyric-line.cheer-line .lyric-copy .lyric-text,
+.lyric-line.playing.cheer-line .lyric-copy .lyric-text{
+  color:#285b83!important;
+  -webkit-text-stroke:.85px rgba(17,39,57,.95)!important;
+}
+.lyric-line.cheer-line .lyric-translation,
+.lyric-line.playing.cheer-line .lyric-translation{
+  color:#496b83!important;
+  -webkit-text-stroke:.8px rgba(22,43,58,.95)!important;
 }
