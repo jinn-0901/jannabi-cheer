@@ -117,10 +117,10 @@ const heroLines=[
 const getId=v=>{
  const value=String(v??"").trim();
  if(!value)return "";
- if(/^[\\w-]{11}$/.test(value))return value;
+ if(/^[\w-]{11}$/.test(value))return value;
  try{
   const u=new URL(value.startsWith("www.")?"https://"+value:value);
-  const host=u.hostname.toLowerCase().replace(/^www\\./,"").replace(/^m\\./,"");
+  const host=u.hostname.toLowerCase().replace(/^www\./,"").replace(/^m\./,"");
   if(host==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";
   if(host==="youtube.com"||host==="music.youtube.com"){
    const parts=u.pathname.split("/").filter(Boolean);
