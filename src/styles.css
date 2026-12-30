@@ -885,3 +885,98 @@ header .fanmade{
   .lyric-copy .lyric-text{font-size:18px!important}
   .lyric-translation{font-size:14px!important}
 }
+
+
+/* Requested final lyric palette and consistent active state */
+.lyric-copy .lyric-text,
+.lyric-line.playing .lyric-copy .lyric-text{
+  color:#FBD601!important;
+  font-weight:800!important;
+}
+.lyric-translation,
+.lyric-line.playing .lyric-translation{
+  color:#fff!important;
+}
+
+/* Cheer lyrics: contrasting blue text, transparent row, compact vertical marker */
+.lyric-line.cheer-line,
+.lyric-line.cheer-line.playing{
+  opacity:1!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:7px 12px!important;
+  margin:0!important;
+  transform:none!important;
+}
+.lyric-line.cheer-line .lyric-copy .lyric-text{
+  color:#285b83!important;
+  font-weight:850!important;
+}
+.lyric-line.cheer-line .lyric-translation{
+  color:#496b83!important;
+}
+.lyric-line.cheer-line:before{
+  content:"응원"!important;
+  display:inline-flex!important;
+  flex:0 0 16px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:center!important;
+  width:16px!important;
+  min-width:16px!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0 3px 0 0!important;
+  border:0!important;
+  border-right:1px solid rgba(40,91,131,.35)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#285b83!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  line-height:1.15!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  writing-mode:vertical-rl!important;
+  text-orientation:upright!important;
+}
+.lyric-line.cheer-line + .lyric-line.cheer-line:before{
+  visibility:hidden!important;
+}
+.lyric-line.cheer-line + .lyric-line.cheer-line{
+  margin-top:0!important;
+  border:0!important;
+  border-radius:0!important;
+}
+
+/* Active cheer row uses exactly the same white highlight as a normal lyric */
+.lyric-line.playing.cheer-line{
+  opacity:1!important;
+  background:rgba(255,255,255,.78)!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:5px!important;
+  box-shadow:0 3px 14px rgba(36,79,114,.08)!important;
+  transform:none!important;
+}
+.lyric-line.playing.cheer-line .lyric-copy .lyric-text{
+  color:#285b83!important;
+  font-weight:850!important;
+}
+.lyric-line.playing.cheer-line .lyric-translation{
+  color:#496b83!important;
+}
+.lyric-line.cheer-line .lyric-remove{color:#7896aa!important}
+@media(max-width:650px){
+  .lyric-line.cheer-line,
+  .lyric-line.cheer-line.playing{padding:7px 8px!important}
+  .lyric-line.cheer-line:before{
+    flex-basis:14px!important;
+    width:14px!important;
+    min-width:14px!important;
+    font-size:8px!important;
+  }
+}
