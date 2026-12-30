@@ -980,3 +980,10 @@ header .fanmade{
     font-size:8px!important;
   }
 }
+
+
+/* Warmer orange-gold for standard lyrics */
+.lyric-copy .lyric-text,
+.lyric-line.playing .lyric-copy .lyric-text{
+  color:#F2A23A!important;
+}
