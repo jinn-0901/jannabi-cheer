@@ -366,3 +366,35 @@ header .fanmade{
   color:#496b83!important;
   -webkit-text-stroke:.8px rgba(22,43,58,.95)!important;
 }
+
+
+/* Forced playback range controls */
+.range-editor{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:9px;
+ padding:12px 2px 5px;
+ border-bottom:1px solid #a5c1d3;
+}
+.range-editor>div{display:flex;flex-direction:column;gap:4px;min-width:145px;margin-right:auto}
+.range-editor>div b{font-size:11px;color:#244f72}
+.range-editor>div small,.range-hint{font-size:10px;color:#5f8097}
+.range-editor>button{
+ min-height:34px;
+ padding:0 10px;
+ border:1px solid #789bb3;
+ border-radius:4px;
+ background:rgba(255,255,255,.55);
+ color:#315f7e;
+ font-size:10px;
+ cursor:pointer;
+}
+.range-editor>button.range-clear{border-color:transparent;background:transparent}
+.range-editor>button:disabled{opacity:.4;cursor:not-allowed}
+.range-editor .range-hint{flex-basis:100%;margin:0}
+@media(max-width:650px){
+ .range-editor{gap:7px}
+ .range-editor>div{flex-basis:100%;margin:0 0 3px}
+ .range-editor>button{flex:1;padding:0 6px;font-size:9px}
+}
